@@ -1,0 +1,23 @@
+// JS mirror of the tokens in global.css, for places that need raw colours (SVG, gradients, blur tints).
+export const THEME = {
+  background: '#111315',
+  backgroundTop: '#0c0d0f',
+  backgroundBottom: '#17191b',
+  foreground: '#ffffff',
+  card: '#272a30',
+  popover: '#33383d',
+  primary: '#fdb02b',
+  primaryForeground: '#161616',
+  secondary: '#32383d',
+  muted: '#3a3c3e',
+  mutedForeground: '#878b91',
+  accent: '#555c65',
+  border: '#34383b',
+  input: '#4a4c4f',
+  subtle: '#9aa0a4',
+  placeholder: '#b1b3b4',
+  destructive: '#f83d5f',
+  success: '#13d16f',
+  info: '#1d90f4',
+  ringTrack: '#43494e',
+} as const;

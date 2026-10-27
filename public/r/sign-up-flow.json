@@ -1,0 +1,65 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sign-up-flow",
+  "title": "Sign-up flow",
+  "description": "Four steps with a shared header and progress bar: account, body info, goals and device pairing.",
+  "dependencies": [
+    "@hugeicons/core-free-icons",
+    "expo-image",
+    "expo-linear-gradient",
+    "expo-router"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/app-header.json",
+    "http://localhost:3000/r/button.json",
+    "http://localhost:3000/r/checkbox.json",
+    "http://localhost:3000/r/data.json",
+    "http://localhost:3000/r/device-row.json",
+    "http://localhost:3000/r/icon.json",
+    "http://localhost:3000/r/input.json",
+    "http://localhost:3000/r/insets.json",
+    "http://localhost:3000/r/progress.json",
+    "http://localhost:3000/r/section-label.json",
+    "http://localhost:3000/r/store.json",
+    "http://localhost:3000/r/text.json",
+    "http://localhost:3000/r/theme.json",
+    "http://localhost:3000/r/utils.json",
+    "http://localhost:3000/r/value-picker.json"
+  ],
+  "files": [
+    {
+      "path": "mobile/src/app/sign-up/_layout.tsx",
+      "content": "import { router, Stack, usePathname } from 'expo-router';\nimport { LinearGradient } from 'expo-linear-gradient';\nimport * as React from 'react';\nimport { StyleSheet, View } from 'react-native';\n\nimport { AppHeader } from '@/components/leona/app-header';\nimport { Progress } from '@/components/ui/progress';\nimport { useInsets } from '@/lib/insets';\nimport { THEME } from '@/lib/theme';\n\nconst STEPS = ['/sign-up', '/sign-up/info', '/sign-up/goal', '/sign-up/device'];\n\n/** Sign-up flow: one header and progress bar shared by every step. */\nexport default function SignUpLayout() {\n  const insets = useInsets();\n  const pathname = usePathname();\n  const step = Math.max(0, STEPS.indexOf(pathname));\n\n  return (\n    <View className=\"flex-1 bg-background\">\n      <LinearGradient\n        colors={[THEME.backgroundTop, THEME.background, THEME.backgroundBottom]}\n        locations={[0, 0.45, 1]}\n        style={StyleSheet.absoluteFill}\n      />\n      <View style={{ paddingTop: insets.top }}>\n        <AppHeader title=\"Sign up\" action={{ label: 'Skip', onPress: () => router.replace('/home') }} />\n        <Progress value={((step + 1) / (STEPS.length + 1)) * 100} className=\"mt-[13px] bg-[#3a3d41]\" />\n      </View>\n      <Stack\n        screenOptions={{\n          headerShown: false,\n          animation: 'slide_from_right',\n          contentStyle: { backgroundColor: 'transparent' },\n        }}\n      />\n    </View>\n  );\n}\n",
+      "type": "registry:file",
+      "target": "app/sign-up/_layout.tsx"
+    },
+    {
+      "path": "mobile/src/app/sign-up/index.tsx",
+      "content": "import ArrowRight02Icon from '@hugeicons/core-free-icons/ArrowRight02Icon';\nimport { router } from 'expo-router';\nimport * as React from 'react';\nimport { ScrollView, View } from 'react-native';\n\nimport { Button } from '@/components/ui/button';\nimport { Checkbox } from '@/components/ui/checkbox';\nimport { Icon } from '@/components/ui/icon';\nimport { Input } from '@/components/ui/input';\nimport { Text } from '@/components/ui/text';\n\nexport default function CreateAccountStep() {\n  const [terms, setTerms] = React.useState(false);\n  const [promo, setPromo] = React.useState(false);\n\n  return (\n    <ScrollView className=\"flex-1\" contentContainerClassName=\"px-[18px] pb-10\" keyboardShouldPersistTaps=\"handled\">\n      <Text variant=\"heading\" className=\"mt-[69px] text-center\">\n        Create your account\n      </Text>\n      <View className=\"mt-[42px] gap-4\">\n        <Input placeholder=\"Name\" autoComplete=\"name\" textContentType=\"name\" />\n        <Input\n          placeholder=\"Email\"\n          keyboardType=\"email-address\"\n          autoCapitalize=\"none\"\n          autoComplete=\"email\"\n          textContentType=\"emailAddress\"\n        />\n        <Input placeholder=\"Birthdate\" autoComplete=\"birthdate-full\" />\n        <Input placeholder=\"Password\" secureTextEntry autoComplete=\"new-password\" textContentType=\"newPassword\" />\n      </View>\n      <View className=\"mt-[23px] gap-[14px] pl-[10px]\">\n        <View className=\"flex-row items-center gap-[10px]\">\n          <Checkbox checked={terms} onCheckedChange={setTerms} />\n          <Text className=\"flex-1 text-[15px] leading-6 text-subtle\">\n            I agree to all <Text className=\"text-[15px] text-foreground underline\">terms and conditions</Text>\n          </Text>\n        </View>\n        <View className=\"flex-row items-start gap-[10px]\">\n          <Checkbox checked={promo} onCheckedChange={setPromo} className=\"mt-1\" />\n          <Text className=\"flex-1 text-[15px] leading-6 text-subtle\">\n            I agree to receive promotional email, updates and offers to my inbox\n          </Text>\n        </View>\n      </View>\n      <Button className=\"mt-[30px]\" onPress={() => router.push('/sign-up/info')}>\n        <Text>Next</Text>\n        <Icon as={ArrowRight02Icon} size={24} className=\"text-primary-foreground\" />\n      </Button>\n    </ScrollView>\n  );\n}\n",
+      "type": "registry:file",
+      "target": "app/sign-up/index.tsx"
+    },
+    {
+      "path": "mobile/src/app/sign-up/info.tsx",
+      "content": "import ArrowRight02Icon from '@hugeicons/core-free-icons/ArrowRight02Icon';\nimport { router } from 'expo-router';\nimport * as React from 'react';\nimport { Pressable, ScrollView, View } from 'react-native';\n\nimport { SectionLabel } from '@/components/leona/section-label';\nimport { ValuePicker } from '@/components/leona/value-picker';\nimport { Button } from '@/components/ui/button';\nimport { Icon } from '@/components/ui/icon';\nimport { Text } from '@/components/ui/text';\nimport { heights, weights } from '@/lib/data';\nimport { cn } from '@/lib/utils';\n\nexport default function InfoStep() {\n  const [gender, setGender] = React.useState<'male' | 'female'>('female');\n  const [height, setHeight] = React.useState(172);\n  const [weight, setWeight] = React.useState(88);\n\n  return (\n    <ScrollView className=\"flex-1\" contentContainerClassName=\"pb-10\">\n      <Text variant=\"heading\" className=\"mt-[69px] text-center\">\n        Add your info\n      </Text>\n\n      <SectionLabel className=\"mt-[38px] px-[18px]\">Gender</SectionLabel>\n      <View className=\"mt-[19px] flex-row gap-[13px] px-[18px]\">\n        {(['male', 'female'] as const).map((g) => (\n          <Pressable\n            key={g}\n            role=\"radio\"\n            aria-checked={gender === g}\n            onPress={() => setGender(g)}\n            className={cn(\n              'h-[45px] flex-1 items-center justify-center rounded-full border-[1.5px] border-[#444a50]',\n              gender === g && 'border-primary'\n            )}>\n            <Text\n              className={cn(\n                'text-[14px] uppercase tracking-[1px] text-subtle',\n                gender === g && 'text-primary'\n              )}>\n              {g}\n            </Text>\n          </Pressable>\n        ))}\n      </View>\n\n      <SectionLabel className=\"mt-[37px] px-[18px]\">Height</SectionLabel>\n      <View className=\"mt-[20px]\">\n        <ValuePicker values={heights} value={height} onChange={setHeight} unit=\"cm\" />\n      </View>\n\n      <SectionLabel className=\"mt-[38px] px-[18px]\">Weight</SectionLabel>\n      <View className=\"mt-[20px]\">\n        <ValuePicker values={weights} value={weight} onChange={setWeight} unit=\"kg\" />\n      </View>\n\n      <Button className=\"mx-[18px] mt-[38px]\" onPress={() => router.push('/sign-up/goal')}>\n        <Text>Next</Text>\n        <Icon as={ArrowRight02Icon} size={24} className=\"text-primary-foreground\" />\n      </Button>\n    </ScrollView>\n  );\n}\n",
+      "type": "registry:file",
+      "target": "app/sign-up/info.tsx"
+    },
+    {
+      "path": "mobile/src/app/sign-up/goal.tsx",
+      "content": "import ArrowRight02Icon from '@hugeicons/core-free-icons/ArrowRight02Icon';\nimport { Image } from 'expo-image';\nimport { router } from 'expo-router';\nimport * as React from 'react';\nimport { Pressable, ScrollView, View } from 'react-native';\n\nimport { Button } from '@/components/ui/button';\nimport { Icon } from '@/components/ui/icon';\nimport { Text } from '@/components/ui/text';\nimport { goalOptions } from '@/lib/data';\nimport { cn } from '@/lib/utils';\n\nexport default function GoalStep() {\n  const [selected, setSelected] = React.useState<string[]>([]);\n  const toggle = (id: string) =>\n    setSelected((s) => (s.includes(id) ? s.filter((x) => x !== id) : [...s, id]));\n\n  return (\n    <ScrollView className=\"flex-1\" contentContainerClassName=\"px-[18px] pb-10\">\n      <Text variant=\"heading\" className=\"mt-[44px] text-center\">\n        Add your goal\n      </Text>\n      <View className=\"mt-[42px] flex-row flex-wrap justify-between gap-y-[17px]\">\n        {goalOptions.map((goal) => {\n          const active = selected.includes(goal.id);\n          return (\n            <Pressable\n              key={goal.id}\n              role=\"checkbox\"\n              aria-checked={active}\n              onPress={() => toggle(goal.id)}\n              className={cn(\n                'aspect-[170/220] w-[48.3%] overflow-hidden rounded-2xl border border-border bg-card active:opacity-90',\n                active && 'border-2 border-primary'\n              )}>\n              <Image\n                source={goal.image}\n                contentFit=\"cover\"\n                contentPosition=\"bottom\"\n                className=\"absolute inset-0\"\n              />\n              <Text className=\"ml-4 mt-[15px] w-[85%] font-semibold text-xl uppercase leading-[24px] tracking-[0.5px]\">\n                {goal.name}\n              </Text>\n            </Pressable>\n          );\n        })}\n      </View>\n      <Button className=\"mt-8\" onPress={() => router.push('/sign-up/device')}>\n        <Text>Next</Text>\n        <Icon as={ArrowRight02Icon} size={24} className=\"text-primary-foreground\" />\n      </Button>\n    </ScrollView>\n  );\n}\n",
+      "type": "registry:file",
+      "target": "app/sign-up/goal.tsx"
+    },
+    {
+      "path": "mobile/src/app/sign-up/device.tsx",
+      "content": "import ArrowRight02Icon from '@hugeicons/core-free-icons/ArrowRight02Icon';\nimport { router } from 'expo-router';\nimport * as React from 'react';\nimport { View } from 'react-native';\n\nimport { DeviceRow } from '@/components/leona/device-row';\nimport { Button } from '@/components/ui/button';\nimport { Icon } from '@/components/ui/icon';\nimport { Text } from '@/components/ui/text';\nimport { devices } from '@/lib/data';\nimport { useInsets } from '@/lib/insets';\nimport { useLeona } from '@/lib/store';\n\nexport default function DeviceStep() {\n  const insets = useInsets();\n  const { connected, toggleDevice } = useLeona();\n  return (\n    <View className=\"flex-1 px-[18px]\" style={{ paddingBottom: insets.bottom + 46 }}>\n      <Text variant=\"heading\" className=\"mt-[50px] text-center\">\n        Connect your device\n      </Text>\n      <View className=\"mt-[14px]\">\n        {devices.map((d, i) => (\n          <DeviceRow\n            key={d.id}\n            device={d}\n            last={i === devices.length - 1}\n            action={{ connected: !!connected[d.id], onPress: () => toggleDevice(d.id) }}\n          />\n        ))}\n      </View>\n      <View className=\"flex-1\" />\n      <Button onPress={() => router.replace('/home')}>\n        <Text>Next</Text>\n        <Icon as={ArrowRight02Icon} size={24} className=\"text-primary-foreground\" />\n      </Button>\n    </View>\n  );\n}\n",
+      "type": "registry:file",
+      "target": "app/sign-up/device.tsx"
+    }
+  ],
+  "categories": [
+    "screens"
+  ],
+  "type": "registry:block"
+}

@@ -1,0 +1,34 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "schedule-screen",
+  "title": "Schedule screen",
+  "description": "Day timeline with coloured workout blocks and a live current-time line.",
+  "dependencies": [
+    "expo-router"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/data.json",
+    "http://localhost:3000/r/date-header.json",
+    "http://localhost:3000/r/day-tabs.json",
+    "http://localhost:3000/r/fab.json",
+    "http://localhost:3000/r/insets.json",
+    "http://localhost:3000/r/page-title.json",
+    "http://localhost:3000/r/screen.json",
+    "http://localhost:3000/r/tab-bar.json",
+    "http://localhost:3000/r/text.json",
+    "http://localhost:3000/r/utils.json",
+    "http://localhost:3000/r/tabs-layout.json"
+  ],
+  "files": [
+    {
+      "path": "mobile/src/app/(tabs)/schedule.tsx",
+      "content": "import { router } from 'expo-router';\nimport * as React from 'react';\nimport { Pressable, ScrollView, View } from 'react-native';\n\nimport { DateHeader } from '@/components/leona/date-header';\nimport { DayTabs } from '@/components/leona/day-tabs';\nimport { Fab } from '@/components/leona/fab';\nimport { PageTitle } from '@/components/leona/page-title';\nimport { Screen } from '@/components/leona/screen';\nimport { TAB_BAR_HEIGHT } from '@/components/leona/tab-bar';\nimport { Text } from '@/components/ui/text';\nimport { dayTabs, schedule, type ScheduleEvent } from '@/lib/data';\nimport { useInsets } from '@/lib/insets';\nimport { cn } from '@/lib/utils';\n\nconst HOUR = 90; // points per hour\nconst FIRST_HOUR = 9;\nconst LAST_HOUR = 20;\nconst GRID_LEFT = 68;\n\nconst TONES = {\n  success: { box: 'border-[#519227] bg-[#1e3017]', time: 'text-[#7bc043]' },\n  danger: { box: 'border-[#b34755] bg-[#3b2226]', time: 'text-[#e8768a]' },\n  warning: { box: 'border-[#b2842d] bg-[#3b301b]', time: 'text-primary' },\n} as const;\n\nconst fmtHour = (h: number) => `${((h + 11) % 12) + 1}:00`;\nconst y = (hours: number) => (hours - FIRST_HOUR) * HOUR;\n\nfunction EventBlock({ event }: { event: ScheduleEvent }) {\n  const tone = TONES[event.tone];\n  const top = y(event.start);\n  const height = (event.end - event.start) * HOUR;\n  return (\n    <Pressable\n      onPress={() => router.push('/program/back-biceps')}\n      style={{ top, height, left: GRID_LEFT + 5.5 }}\n      className={cn(\n        'absolute right-1 rounded-xl border-2 px-[11px] active:opacity-80',\n        event.compact ? 'flex-row items-center gap-3' : 'justify-between py-[11px]',\n        tone.box\n      )}>\n      <Text className=\"text-[14px] leading-[21px]\" numberOfLines={1}>\n        {event.title}\n      </Text>\n      <Text className={cn('text-[12px] leading-[18px]', tone.time)}>{event.time}</Text>\n    </Pressable>\n  );\n}\n\nfunction useNowHours() {\n  const [now, setNow] = React.useState(() => new Date());\n  React.useEffect(() => {\n    const id = setInterval(() => setNow(new Date()), 60_000);\n    return () => clearInterval(id);\n  }, []);\n  const h = now.getHours() + now.getMinutes() / 60;\n  // Outside the visible day, pin the marker to the design's 10:43.\n  return h >= FIRST_HOUR && h <= LAST_HOUR ? h : 10 + 43 / 60;\n}\n\nexport default function ScheduleScreen() {\n  const insets = useInsets();\n  const [day, setDay] = React.useState(0);\n  const now = useNowHours();\n  const events = day === 0 ? schedule : schedule.filter((_, i) => (i + day) % 2 === 0);\n  const hours = Array.from({ length: LAST_HOUR - FIRST_HOUR + 1 }, (_, i) => FIRST_HOUR + i);\n  const nowLabel = `${((Math.floor(now) + 11) % 12) + 1}:${String(Math.round((now % 1) * 60)).padStart(2, '0')}`;\n\n  return (\n    <Screen>\n      <DateHeader />\n      <PageTitle title=\"Schedule\">\n        <Fab label=\"Add workout\" onPress={() => router.push('/add-workout')} />\n      </PageTitle>\n      <DayTabs days={dayTabs} value={day} onChange={setDay} className=\"mt-[17px]\" />\n\n      <ScrollView\n        className=\"mt-3.5 flex-1\"\n        showsVerticalScrollIndicator={false}\n        contentContainerStyle={{ paddingBottom: TAB_BAR_HEIGHT + insets.bottom + 24 }}>\n        <View style={{ height: (LAST_HOUR - FIRST_HOUR) * HOUR + 8 }} className=\"mx-4 mt-2\">\n          <View style={{ left: GRID_LEFT - 16 }} className=\"absolute -top-2 bottom-0 right-0 border-x border-border\" />\n          {hours.map((h) => (\n            <View key={h} style={{ top: y(h) }} className=\"absolute left-0 right-0\">\n              <View style={{ left: GRID_LEFT - 16 }} className=\"absolute right-0 h-px bg-border\" />\n              {!(day === 0 && Math.abs(now - h) < 0.25) && (\n                <Text className=\"absolute -top-[10px] left-0 text-[14px] leading-[20px] text-muted-foreground\">\n                  {fmtHour(h)}\n                </Text>\n              )}\n            </View>\n          ))}\n          <View className=\"absolute inset-0\" style={{ left: -16, right: 0 }}>\n            {events.map((e) => (\n              <EventBlock key={e.id} event={e} />\n            ))}\n          </View>\n          {day === 0 && (\n            <View style={{ top: y(now) }} className=\"absolute left-0 right-0 flex-row items-center\">\n              <Text className=\"absolute -top-[10px] left-0 font-medium text-[14px] leading-[20px]\">{nowLabel}</Text>\n              <View style={{ left: GRID_LEFT - 16 - 4 }} className=\"absolute right-0 h-px bg-foreground\" />\n              <View style={{ left: GRID_LEFT - 16 - 4 }} className=\"absolute -top-1 h-2 w-2 rounded-full bg-foreground\" />\n            </View>\n          )}\n        </View>\n      </ScrollView>\n    </Screen>\n  );\n}\n",
+      "type": "registry:file",
+      "target": "app/(tabs)/schedule.tsx"
+    }
+  ],
+  "categories": [
+    "screens"
+  ],
+  "type": "registry:block"
+}

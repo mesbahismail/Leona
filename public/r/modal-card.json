@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "modal-card",
+  "title": "Modal card",
+  "description": "Blurred backdrop, zoom-in card and close button for transparent modal routes.",
+  "dependencies": [
+    "@hugeicons/core-free-icons",
+    "expo-blur",
+    "expo-router",
+    "react-native-reanimated",
+    "react-native-worklets"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/icon.json",
+    "http://localhost:3000/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "mobile/src/components/leona/modal-card.tsx",
+      "content": "import Cancel01Icon from '@hugeicons/core-free-icons/Cancel01Icon';\nimport { BlurView } from 'expo-blur';\nimport { router } from 'expo-router';\nimport * as React from 'react';\nimport { Pressable, StyleSheet, View } from 'react-native';\nimport Animated, { FadeIn, ZoomIn } from 'react-native-reanimated';\n\nimport { Icon } from '@/components/ui/icon';\nimport { cn } from '@/lib/utils';\n\n/** Centered sheet over a blurred backdrop, used by the meal and calorie modals. */\nexport function ModalCard({\n  children,\n  className,\n  closeClassName,\n}: {\n  children: React.ReactNode;\n  className?: string;\n  closeClassName?: string;\n}) {\n  const close = () => (router.canGoBack() ? router.back() : router.replace('/home'));\n  return (\n    <View className=\"flex-1 justify-center px-5\">\n      <Animated.View entering={FadeIn.duration(220)} style={StyleSheet.absoluteFill}>\n        <BlurView intensity={40} tint=\"dark\" style={StyleSheet.absoluteFill} />\n        <Pressable accessibilityLabel=\"Close\" onPress={close} className=\"absolute inset-0 bg-black/40\" />\n      </Animated.View>\n      <Animated.View\n        entering={ZoomIn.springify().damping(18).stiffness(220)}\n        className={cn('overflow-hidden rounded-3xl bg-popover', className)}>\n        {children}\n        <Pressable\n          accessibilityLabel=\"Close\"\n          onPress={close}\n          hitSlop={8}\n          className={cn(\n            'absolute right-4 top-4 h-10 w-10 items-center justify-center rounded-full bg-[#42484f] active:opacity-70',\n            closeClassName\n          )}>\n          <Icon as={Cancel01Icon} size={22} strokeWidth={1.6} />\n        </Pressable>\n      </Animated.View>\n    </View>\n  );\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:component"
+}

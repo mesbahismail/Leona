@@ -1,0 +1,36 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "home-screen",
+  "title": "Home screen",
+  "description": "Health dashboard: steps with a route map, heart rate, next workout, calories ring and oxygen levels.",
+  "dependencies": [
+    "@hugeicons/core-free-icons",
+    "expo-image",
+    "expo-router"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/charts.json",
+    "http://localhost:3000/r/data.json",
+    "http://localhost:3000/r/date-header.json",
+    "http://localhost:3000/r/fab.json",
+    "http://localhost:3000/r/images.json",
+    "http://localhost:3000/r/page-title.json",
+    "http://localhost:3000/r/screen.json",
+    "http://localhost:3000/r/tab-bar.json",
+    "http://localhost:3000/r/text.json",
+    "http://localhost:3000/r/utils.json",
+    "http://localhost:3000/r/tabs-layout.json"
+  ],
+  "files": [
+    {
+      "path": "mobile/src/app/(tabs)/home.tsx",
+      "content": "import Clock01Icon from '@hugeicons/core-free-icons/Clock01Icon';\nimport { Image } from 'expo-image';\nimport { router } from 'expo-router';\nimport * as React from 'react';\nimport { Pressable, View } from 'react-native';\n\nimport { CalorieRing, HeartWave, OxygenArea, StepBars } from '@/components/leona/charts';\nimport { DateHeader } from '@/components/leona/date-header';\nimport { Fab } from '@/components/leona/fab';\nimport { PageTitle } from '@/components/leona/page-title';\nimport { Screen } from '@/components/leona/screen';\nimport { TAB_BAR_HEIGHT } from '@/components/leona/tab-bar';\nimport { Text } from '@/components/ui/text';\nimport { health, user } from '@/lib/data';\nimport { images } from '@/lib/images';\nimport { cn } from '@/lib/utils';\n\nconst STEP_BAR_HEIGHTS = [30, 24, 40, 50, 30, 20, 10, 30.5, 39.5, 29.5];\n\nfunction StatCard({\n  children,\n  className,\n  onPress,\n}: {\n  children: React.ReactNode;\n  className?: string;\n  onPress?: () => void;\n}) {\n  return (\n    <Pressable\n      onPress={onPress}\n      disabled={!onPress}\n      className={cn(\n        'h-[168px] overflow-hidden rounded-2xl border border-border bg-card px-4 pt-[13px] active:opacity-90',\n        className\n      )}>\n      {children}\n    </Pressable>\n  );\n}\n\nfunction StatLabel({ children }: { children: string }) {\n  return <Text className=\"text-[15px] leading-[22px]\">{children}</Text>;\n}\n\nfunction StatValue({ children }: { children: React.ReactNode }) {\n  return <Text className=\"mt-[3px] font-medium text-[37px] leading-[44px]\">{children}</Text>;\n}\n\nexport default function HomeScreen() {\n  return (\n    <Screen scroll bottomInset={TAB_BAR_HEIGHT}>\n      <DateHeader />\n      <PageTitle title={`Hi, ${user.firstName}`}>\n        <Fab icon={Clock01Icon} label=\"Workout timer\" onPress={() => router.push('/schedule')} />\n      </PageTitle>\n\n      <View className=\"mt-[20.5px] gap-[15px] px-4\">\n        <StatCard className=\"pt-[13px]\">\n          <Image\n            source={images.stepsMap}\n            contentFit=\"cover\"\n            contentPosition=\"right\"\n            className=\"absolute bottom-0 right-0 top-0 w-[52%]\"\n          />\n          <StatLabel>Steps today</StatLabel>\n          <StatValue>{health.steps.toLocaleString('en-US')}</StatValue>\n          <StepBars heights={STEP_BAR_HEIGHTS} className=\"absolute bottom-4 left-4\" />\n        </StatCard>\n\n        <View className=\"flex-row gap-[15px]\">\n          <StatCard className=\"flex-1\">\n            <StatLabel>Heartrate</StatLabel>\n            <StatValue>{health.heartRate}</StatValue>\n            <HeartWave className=\"absolute bottom-[14px] left-[13px] right-[13px] w-auto\" />\n          </StatCard>\n          <StatCard className=\"flex-1 pb-[14px]\" onPress={() => router.push('/program/back-biceps')}>\n            <Text className=\"pt-px text-[18px] leading-[26px]\">{health.nextWorkout.title}</Text>\n            <View className=\"flex-1\" />\n            <Text className=\"text-[15px] leading-[24px]\">{health.nextWorkout.time}</Text>\n            <Text className=\"mt-[3px] font-medium text-[15px] uppercase leading-[24px] text-primary\">\n              {health.nextWorkout.startsIn}\n            </Text>\n          </StatCard>\n        </View>\n\n        <View className=\"flex-row gap-[15px]\">\n          <StatCard className=\"flex-1\" onPress={() => router.push('/calories')}>\n            <StatLabel>Calories (kcal)</StatLabel>\n            <View className=\"mt-[13px] items-center\">\n              <CalorieRing value={health.calories.consumed} goal={health.calories.goal} />\n            </View>\n          </StatCard>\n          <StatCard className=\"flex-1\">\n            <StatLabel>Oxygen levels</StatLabel>\n            <StatValue>{health.oxygen}%</StatValue>\n            <OxygenArea className=\"absolute bottom-4 left-[15px] right-[15px] w-auto\" />\n          </StatCard>\n        </View>\n      </View>\n    </Screen>\n  );\n}\n",
+      "type": "registry:file",
+      "target": "app/(tabs)/home.tsx"
+    }
+  ],
+  "categories": [
+    "screens"
+  ],
+  "type": "registry:block"
+}

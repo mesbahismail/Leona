@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "date-header",
+  "title": "Date header",
+  "description": "Calendar date on the left and a notification bell with an unread dot.",
+  "dependencies": [
+    "@hugeicons/core-free-icons",
+    "expo-router"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/data.json",
+    "http://localhost:3000/r/icon.json",
+    "http://localhost:3000/r/text.json"
+  ],
+  "files": [
+    {
+      "path": "mobile/src/components/leona/date-header.tsx",
+      "content": "import Calendar03Icon from '@hugeicons/core-free-icons/Calendar03Icon';\nimport Notification01Icon from '@hugeicons/core-free-icons/Notification01Icon';\nimport { router } from 'expo-router';\nimport * as React from 'react';\nimport { Pressable, View } from 'react-native';\n\nimport { Icon } from '@/components/ui/icon';\nimport { Text } from '@/components/ui/text';\nimport { today } from '@/lib/data';\n\n/** Date + notification bell row at the top of every tab. */\nexport function DateHeader({ unread = true }: { unread?: boolean }) {\n  return (\n    <View className=\"h-10 flex-row items-center justify-between pl-3.5 pr-3\">\n      <View className=\"flex-row items-center gap-2.5\">\n        <Icon as={Calendar03Icon} size={28} className=\"text-placeholder\" />\n        <Text className=\"font-medium text-base uppercase tracking-[1px] text-placeholder\">{today}</Text>\n      </View>\n      <Pressable\n        accessibilityLabel=\"Notifications\"\n        hitSlop={10}\n        onPress={() => router.push('/notifications')}\n        className=\"h-10 w-10 items-center justify-center active:opacity-60\">\n        <Icon as={Notification01Icon} size={25} className=\"text-placeholder\" />\n        {unread && (\n          <View className=\"absolute right-0.5 top-[13px] h-[9px] w-[9px] rounded-full border-2 border-background bg-primary\" />\n        )}\n      </Pressable>\n    </View>\n  );\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:component"
+}

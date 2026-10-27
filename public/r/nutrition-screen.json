@@ -1,0 +1,36 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "nutrition-screen",
+  "title": "Nutrition screen",
+  "description": "Meals grouped by breakfast, lunch and snack, with an eaten toggle per meal.",
+  "dependencies": [
+    "@hugeicons/core-free-icons",
+    "expo-router"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/data.json",
+    "http://localhost:3000/r/date-header.json",
+    "http://localhost:3000/r/day-tabs.json",
+    "http://localhost:3000/r/fab.json",
+    "http://localhost:3000/r/icon.json",
+    "http://localhost:3000/r/media-row.json",
+    "http://localhost:3000/r/page-title.json",
+    "http://localhost:3000/r/screen.json",
+    "http://localhost:3000/r/section-label.json",
+    "http://localhost:3000/r/store.json",
+    "http://localhost:3000/r/tab-bar.json",
+    "http://localhost:3000/r/tabs-layout.json"
+  ],
+  "files": [
+    {
+      "path": "mobile/src/app/(tabs)/nutrition.tsx",
+      "content": "import Add01Icon from '@hugeicons/core-free-icons/Add01Icon';\nimport CheckmarkCircle02Icon from '@hugeicons/core-free-icons/CheckmarkCircle02Icon';\nimport Clock01Icon from '@hugeicons/core-free-icons/Clock01Icon';\nimport FireIcon from '@hugeicons/core-free-icons/FireIcon';\nimport WeightScaleIcon from '@hugeicons/core-free-icons/WeightScaleIcon';\nimport { router } from 'expo-router';\nimport * as React from 'react';\nimport { Pressable, View } from 'react-native';\n\nimport { DateHeader } from '@/components/leona/date-header';\nimport { DayTabs } from '@/components/leona/day-tabs';\nimport { Fab } from '@/components/leona/fab';\nimport { MediaRow, Meta } from '@/components/leona/media-row';\nimport { PageTitle } from '@/components/leona/page-title';\nimport { Screen } from '@/components/leona/screen';\nimport { SectionLabel } from '@/components/leona/section-label';\nimport { TAB_BAR_HEIGHT } from '@/components/leona/tab-bar';\nimport { Icon } from '@/components/ui/icon';\nimport { dayTabs, mealPlan, meals } from '@/lib/data';\nimport { useLeona } from '@/lib/store';\n\nexport default function NutritionScreen() {\n  const [day, setDay] = React.useState(0);\n  const { eaten, toggleEaten } = useLeona();\n\n  return (\n    <Screen scroll bottomInset={TAB_BAR_HEIGHT}>\n      <DateHeader />\n      <PageTitle title=\"Nutrition\">\n        <Fab icon={Add01Icon} label=\"Add meal\" onPress={() => router.push('/meal/pancakes')} />\n        <Fab icon={FireIcon} label=\"Calorie tracker\" onPress={() => router.push('/calories')} />\n      </PageTitle>\n      <DayTabs days={dayTabs} value={day} onChange={setDay} className=\"mt-[17px]\" />\n\n      {mealPlan.map((section, si) => (\n        <View key={section.section} className={si === 0 ? 'mt-[19px]' : 'mt-[30px]'}>\n          <SectionLabel>{section.section}</SectionLabel>\n          <View className=\"mt-[17px] gap-[13px] px-4\">\n            {section.items.map(({ meal: id }) => {\n              const meal = meals[id];\n              const done = day === 0 && eaten[id];\n              return (\n                <MediaRow\n                  key={id}\n                  image={meal.image}\n                  title={meal.name}\n                  onPress={() => router.push(`/meal/${id}`)}\n                  trailing={\n                    <Pressable\n                      accessibilityLabel={done ? `Mark ${meal.name} as not eaten` : `Mark ${meal.name} as eaten`}\n                      hitSlop={12}\n                      disabled={day !== 0}\n                      onPress={() => toggleEaten(id)}>\n                      <Icon as={done ? CheckmarkCircle02Icon : Clock01Icon} size={22} className=\"text-subtle\" />\n                    </Pressable>\n                  }>\n                  <Meta icon={FireIcon} tone=\"primary\">\n                    {meal.kcal} kcal\n                  </Meta>\n                  <Meta icon={WeightScaleIcon}>{meal.grams} Grams</Meta>\n                </MediaRow>\n              );\n            })}\n          </View>\n        </View>\n      ))}\n    </Screen>\n  );\n}\n",
+      "type": "registry:file",
+      "target": "app/(tabs)/nutrition.tsx"
+    }
+  ],
+  "categories": [
+    "screens"
+  ],
+  "type": "registry:block"
+}

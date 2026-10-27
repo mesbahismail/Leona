@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "text",
+  "title": "Text",
+  "description": "Poppins typography with display, title, heading, label and muted variants. Parents set child text styles through TextClassContext.",
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "mobile/src/components/ui/text.tsx",
+      "content": "import { cva, type VariantProps } from 'class-variance-authority';\nimport * as React from 'react';\nimport { Text as RNText } from 'react-native';\n\nimport { cn } from '@/lib/utils';\n\nconst textVariants = cva('font-normal text-base text-foreground', {\n  variants: {\n    variant: {\n      default: '',\n      display: 'font-medium text-[36px] leading-[46px] tracking-tight',\n      title: 'font-normal text-[30px] leading-[40px]',\n      heading: 'font-normal text-2xl uppercase tracking-[1px]',\n      overline: 'font-normal text-base uppercase tracking-[0.5px]',\n      label: 'font-normal text-sm uppercase tracking-[0.5px] text-muted-foreground',\n      large: 'text-lg',\n      small: 'text-sm',\n      muted: 'text-sm text-subtle',\n    },\n  },\n  defaultVariants: {\n    variant: 'default',\n  },\n});\n\ntype TextVariantProps = VariantProps<typeof textVariants>;\n\n/** Lets a parent (e.g. Button) style the Text children it renders. */\nconst TextClassContext = React.createContext<string | undefined>(undefined);\n\nfunction Text({\n  className,\n  variant,\n  ...props\n}: React.ComponentProps<typeof RNText> & TextVariantProps) {\n  const textClass = React.useContext(TextClassContext);\n  return <RNText className={cn(textVariants({ variant }), textClass, className)} {...props} />;\n}\n\nexport { Text, TextClassContext, textVariants };\nexport type { TextVariantProps };\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

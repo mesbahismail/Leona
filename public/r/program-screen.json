@@ -1,0 +1,37 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "program-screen",
+  "title": "Program screen",
+  "description": "Workout program with a photo header, exercises and rest breaks.",
+  "dependencies": [
+    "@hugeicons/core-free-icons",
+    "expo-image",
+    "expo-linear-gradient",
+    "expo-router"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/app-header.json",
+    "http://localhost:3000/r/badge.json",
+    "http://localhost:3000/r/data.json",
+    "http://localhost:3000/r/fab.json",
+    "http://localhost:3000/r/icon.json",
+    "http://localhost:3000/r/icons.json",
+    "http://localhost:3000/r/images.json",
+    "http://localhost:3000/r/media-row.json",
+    "http://localhost:3000/r/screen.json",
+    "http://localhost:3000/r/text.json",
+    "http://localhost:3000/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "mobile/src/app/program/[id].tsx",
+      "content": "import Clock01Icon from '@hugeicons/core-free-icons/Clock01Icon';\nimport { Image } from 'expo-image';\nimport { LinearGradient } from 'expo-linear-gradient';\nimport { router, useLocalSearchParams } from 'expo-router';\nimport * as React from 'react';\nimport { View } from 'react-native';\n\nimport { AppHeader } from '@/components/leona/app-header';\nimport { Fab } from '@/components/leona/fab';\nimport { ExercisesTabIcon } from '@/components/leona/icons';\nimport { MediaRow, Meta } from '@/components/leona/media-row';\nimport { Screen } from '@/components/leona/screen';\nimport { Badge } from '@/components/ui/badge';\nimport { Icon } from '@/components/ui/icon';\nimport { Text } from '@/components/ui/text';\nimport { programs, type Exercise } from '@/lib/data';\nimport { images } from '@/lib/images';\nimport { THEME } from '@/lib/theme';\n\nexport default function ProgramScreen() {\n  const { id, category } = useLocalSearchParams<{ id: string; category?: string }>();\n  const program = programs.find((p) => p.id === id) ?? programs[0];\n  const count = program.items.filter((i) => 'sets' in i).length;\n\n  return (\n    <Screen\n      scroll\n      background={\n        <View className=\"absolute left-0 right-0 top-0 h-[210px]\">\n          <Image source={images.programHeader} contentFit=\"cover\" className=\"absolute inset-0\" />\n          <LinearGradient\n            colors={['rgba(17,19,21,0)', THEME.backgroundTop]}\n            locations={[0.55, 1]}\n            className=\"absolute inset-0\"\n          />\n        </View>\n      }>\n      <AppHeader title={category ?? 'Cardio'} />\n      <View className=\"mt-4 flex-row items-end justify-between px-4\">\n        <View>\n          <Text variant=\"display\">{program.name}</Text>\n          <View className=\"-mt-px flex-row items-center gap-[18px]\">\n            <View className=\"flex-row items-center gap-1.5\">\n              <Icon as={ExercisesTabIcon} size={22} className=\"text-subtle\" />\n              <Text className=\"text-[15px] leading-[22px] text-subtle\">{count} Exercises</Text>\n            </View>\n            <View className=\"flex-row items-center gap-1.5\">\n              <Icon as={Clock01Icon} size={20} className=\"text-subtle\" />\n              <Text className=\"text-[15px] leading-[22px] text-subtle\">{program.minutes} Min</Text>\n            </View>\n          </View>\n        </View>\n        <Fab label=\"Add exercise\" className=\"mb-[11px]\" onPress={() => router.push('/add-workout')} />\n      </View>\n\n      <View className=\"mt-[26.5px] gap-4 px-4\">\n        {program.items.map((item) =>\n          'restMinutes' in item ? (\n            <Badge key={item.id} size=\"lg\" className=\"h-[30px] self-center px-4\">\n              <Icon as={Clock01Icon} size={18} className=\"text-subtle\" />\n              <Text className=\"text-[15px] leading-[22px]\">{item.restMinutes} Min Rest</Text>\n            </Badge>\n          ) : (\n            <ExerciseRow key={item.id} exercise={item} />\n          )\n        )}\n      </View>\n    </Screen>\n  );\n}\n\nfunction ExerciseRow({ exercise }: { exercise: Exercise }) {\n  return (\n    <MediaRow\n      image={exercise.image}\n      title={exercise.name}\n      imageClassName=\"bg-secondary\"\n      onPress={() => router.push({ pathname: '/add-workout', params: { exercise: exercise.id } })}>\n      <Text className=\"text-[12px] text-primary\">{exercise.sets}x Sets</Text>\n      <Text className=\"text-[12px] text-subtle\">{exercise.reps}x Reps</Text>\n      <Text className=\"text-[12px] text-subtle\">{exercise.rest}s Rest</Text>\n    </MediaRow>\n  );\n}\n",
+      "type": "registry:file",
+      "target": "app/program/[id].tsx"
+    }
+  ],
+  "categories": [
+    "screens"
+  ],
+  "type": "registry:block"
+}

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "theme",
+  "title": "Theme colours",
+  "description": "JS copy of the Leona tokens for SVG, gradients and navigation themes.",
+  "files": [
+    {
+      "path": "mobile/src/lib/theme.ts",
+      "content": "// JS mirror of the tokens in global.css, for places that need raw colours (SVG, gradients, blur tints).\nexport const THEME = {\n  background: '#111315',\n  backgroundTop: '#0c0d0f',\n  backgroundBottom: '#17191b',\n  foreground: '#ffffff',\n  card: '#272a30',\n  popover: '#33383d',\n  primary: '#fdb02b',\n  primaryForeground: '#161616',\n  secondary: '#32383d',\n  muted: '#3a3c3e',\n  mutedForeground: '#878b91',\n  accent: '#555c65',\n  border: '#34383b',\n  input: '#4a4c4f',\n  subtle: '#9aa0a4',\n  placeholder: '#b1b3b4',\n  destructive: '#f83d5f',\n  success: '#13d16f',\n  info: '#1d90f4',\n  ringTrack: '#43494e',\n} as const;\n",
+      "type": "registry:lib"
+    }
+  ],
+  "type": "registry:lib"
+}

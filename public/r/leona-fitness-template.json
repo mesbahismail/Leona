@@ -1,0 +1,33 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "leona-fitness-template",
+  "title": "Leona fitness template",
+  "description": "The full Leona fitness and health iOS app: 20 screens covering onboarding, sign-up, health dashboard, schedule, nutrition, exercises, programs, goals, devices and notifications.",
+  "registryDependencies": [
+    "http://localhost:3000/r/leona-config.json",
+    "http://localhost:3000/r/root-layout.json",
+    "http://localhost:3000/r/welcome-screen.json",
+    "http://localhost:3000/r/login-screen.json",
+    "http://localhost:3000/r/recover-password-screen.json",
+    "http://localhost:3000/r/new-password-screen.json",
+    "http://localhost:3000/r/sign-up-flow.json",
+    "http://localhost:3000/r/tabs-layout.json",
+    "http://localhost:3000/r/home-screen.json",
+    "http://localhost:3000/r/schedule-screen.json",
+    "http://localhost:3000/r/nutrition-screen.json",
+    "http://localhost:3000/r/exercises-screen.json",
+    "http://localhost:3000/r/profile-screen.json",
+    "http://localhost:3000/r/notifications-screen.json",
+    "http://localhost:3000/r/goals-screen.json",
+    "http://localhost:3000/r/devices-screen.json",
+    "http://localhost:3000/r/add-workout-screen.json",
+    "http://localhost:3000/r/program-screen.json",
+    "http://localhost:3000/r/meal-modal.json",
+    "http://localhost:3000/r/calories-modal.json"
+  ],
+  "docs": "Set \"userInterfaceStyle\": \"dark\" in app.json. Images load from the registry host; copy them into assets/images for offline builds. Run `npx expo install --fix` if Expo reports version mismatches.",
+  "categories": [
+    "templates"
+  ],
+  "type": "registry:block"
+}

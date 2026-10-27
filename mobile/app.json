@@ -1,0 +1,45 @@
+{
+  "expo": {
+    "name": "Leona",
+    "slug": "leona-fitness",
+    "version": "1.0.0",
+    "scheme": "leona",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#111315",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.mesbahlab.leona"
+    },
+    "android": {
+      "package": "com.mesbahlab.leona",
+      "adaptiveIcon": {
+        "backgroundColor": "#111315",
+        "foregroundImage": "./assets/images/splash-lioness.png"
+      }
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single",
+      "favicon": "./assets/images/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/images/splash-lioness.png",
+          "imageWidth": 160,
+          "backgroundColor": "#111315"
+        }
+      ],
+      "expo-font",
+      "expo-image",
+      "expo-status-bar"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}

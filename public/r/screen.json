@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "screen",
+  "title": "Screen",
+  "description": "Full-screen gradient background with safe-area padding and an optional scroll view.",
+  "dependencies": [
+    "expo-linear-gradient"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/insets.json",
+    "http://localhost:3000/r/theme.json",
+    "http://localhost:3000/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "mobile/src/components/leona/screen.tsx",
+      "content": "import { LinearGradient } from 'expo-linear-gradient';\nimport * as React from 'react';\nimport { ScrollView, StyleSheet, View } from 'react-native';\n\nimport { useInsets } from '@/lib/insets';\nimport { THEME } from '@/lib/theme';\nimport { cn } from '@/lib/utils';\n\ntype ScreenProps = {\n  children: React.ReactNode;\n  /** Wrap content in a ScrollView. */\n  scroll?: boolean;\n  /** Extra bottom padding, e.g. to clear the tab bar. */\n  bottomInset?: number;\n  className?: string;\n  contentClassName?: string;\n  /** Rendered behind the content, under the safe area (e.g. a hero image). */\n  background?: React.ReactNode;\n  /** Pad the top by the status bar inset. */\n  padTop?: boolean;\n};\n\n/** Page shell: the design's dark vertical gradient + safe-area padding. */\nexport function Screen({\n  children,\n  scroll,\n  bottomInset = 0,\n  className,\n  contentClassName,\n  background,\n  padTop = true,\n}: ScreenProps) {\n  const insets = useInsets();\n  const paddingTop = padTop ? insets.top : 0;\n  return (\n    <View className={cn('flex-1 bg-background', className)}>\n      <LinearGradient\n        colors={[THEME.backgroundTop, THEME.background, THEME.backgroundBottom]}\n        locations={[0, 0.45, 1]}\n        style={StyleSheet.absoluteFill}\n      />\n      {background}\n      {scroll ? (\n        <ScrollView\n          className=\"flex-1\"\n          contentContainerStyle={{ paddingTop, paddingBottom: insets.bottom + bottomInset + 24 }}\n          contentContainerClassName={contentClassName}\n          showsVerticalScrollIndicator={false}\n          keyboardShouldPersistTaps=\"handled\">\n          {children}\n        </ScrollView>\n      ) : (\n        <View\n          className={cn('flex-1', contentClassName)}\n          style={{ paddingTop, paddingBottom: insets.bottom + bottomInset }}>\n          {children}\n        </View>\n      )}\n    </View>\n  );\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:component"
+}

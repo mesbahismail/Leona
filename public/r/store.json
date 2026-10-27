@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "store",
+  "title": "App state",
+  "description": "React context for goals, eaten meals, notifications and connected devices.",
+  "registryDependencies": [
+    "http://localhost:3000/r/data.json"
+  ],
+  "files": [
+    {
+      "path": "mobile/src/lib/store.tsx",
+      "content": "import * as React from 'react';\n\nimport { devices, initialGoals, mealPlan, notifications, type Goal, type Notification } from '@/lib/data';\n\ntype LeonaState = {\n  goals: Goal[];\n  toggleGoal: (id: string) => void;\n  addGoal: (title: string) => void;\n  eaten: Record<string, boolean>;\n  toggleEaten: (mealId: string) => void;\n  notifications: Notification[];\n  dismissNotification: (id: string) => void;\n  clearNotifications: () => void;\n  connected: Record<string, boolean>;\n  toggleDevice: (id: string) => void;\n};\n\nconst LeonaContext = React.createContext<LeonaState | null>(null);\n\n/** In-memory app state for the template. Swap for your own store or API. */\nexport function LeonaProvider({ children }: { children: React.ReactNode }) {\n  const [goals, setGoals] = React.useState(initialGoals);\n  const [eaten, setEaten] = React.useState<Record<string, boolean>>(() =>\n    Object.fromEntries(mealPlan.flatMap((s) => s.items.map((i) => [i.meal, i.done])))\n  );\n  const [items, setItems] = React.useState(notifications);\n  const [connected, setConnected] = React.useState<Record<string, boolean>>({ [devices[0].id]: true });\n\n  const value = React.useMemo<LeonaState>(\n    () => ({\n      goals,\n      toggleGoal: (id) => setGoals((g) => g.map((x) => (x.id === id ? { ...x, done: !x.done } : x))),\n      addGoal: (title) => setGoals((g) => [{ id: `g${Date.now()}`, title, done: false }, ...g]),\n      eaten,\n      toggleEaten: (id) => setEaten((e) => ({ ...e, [id]: !e[id] })),\n      notifications: items,\n      dismissNotification: (id) => setItems((n) => n.filter((x) => x.id !== id)),\n      clearNotifications: () => setItems([]),\n      connected,\n      toggleDevice: (id) => setConnected((c) => ({ ...c, [id]: !c[id] })),\n    }),\n    [goals, eaten, items, connected]\n  );\n\n  return <LeonaContext.Provider value={value}>{children}</LeonaContext.Provider>;\n}\n\nexport function useLeona() {\n  const ctx = React.useContext(LeonaContext);\n  if (!ctx) throw new Error('useLeona must be used inside <LeonaProvider>');\n  return ctx;\n}\n",
+      "type": "registry:lib"
+    }
+  ],
+  "type": "registry:lib"
+}

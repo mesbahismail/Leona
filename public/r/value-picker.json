@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "value-picker",
+  "title": "Value picker",
+  "description": "Snapping horizontal number picker with a highlighted pill, used for height and weight.",
+  "dependencies": [
+    "react-native-reanimated",
+    "react-native-worklets"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/text.json"
+  ],
+  "files": [
+    {
+      "path": "mobile/src/components/leona/value-picker.tsx",
+      "content": "import * as React from 'react';\nimport { Platform, Pressable, View, type ViewStyle } from 'react-native';\nimport Animated, {\n  Extrapolation,\n  interpolate,\n  runOnJS,\n  useAnimatedReaction,\n  useAnimatedRef,\n  useAnimatedScrollHandler,\n  useAnimatedStyle,\n  useSharedValue,\n  type SharedValue,\n} from 'react-native-reanimated';\n\nimport { Text } from '@/components/ui/text';\n\nconst ITEM = 48;\nconst PUSH = 28; // neighbours slide away from the selected pill\n\nconst webSnap = (Platform.OS === 'web' ? { scrollSnapType: 'x mandatory' } : {}) as ViewStyle;\nconst webSnapItem = (Platform.OS === 'web' ? { scrollSnapAlign: 'center' } : {}) as ViewStyle;\n\n/** Horizontal snapping number picker with the selected value in a yellow pill. */\nexport function ValuePicker({\n  values,\n  value,\n  onChange,\n  unit,\n}: {\n  values: number[];\n  value: number;\n  onChange: (value: number) => void;\n  unit: string;\n}) {\n  const ref = useAnimatedRef<Animated.ScrollView>();\n  const [width, setWidth] = React.useState(0);\n  const x = useSharedValue(Math.max(0, values.indexOf(value)) * ITEM);\n  const [live, setLive] = React.useState(Math.max(0, values.indexOf(value)));\n\n  const onScroll = useAnimatedScrollHandler((e) => {\n    x.value = e.contentOffset.x;\n  });\n\n  const commit = React.useCallback(\n    (i: number) => {\n      setLive(i);\n      onChange(values[i]);\n    },\n    [onChange, values]\n  );\n\n  useAnimatedReaction(\n    () => Math.min(values.length - 1, Math.max(0, Math.round(x.value / ITEM))),\n    (cur, prev) => {\n      if (cur !== prev) runOnJS(commit)(cur);\n    }\n  );\n\n  React.useEffect(() => {\n    if (width) ref.current?.scrollTo({ x: live * ITEM, animated: false });\n    // only on first layout\n    // eslint-disable-next-line react-hooks/exhaustive-deps\n  }, [width]);\n\n  return (\n    <View onLayout={(e) => setWidth(e.nativeEvent.layout.width)} className=\"h-12 justify-center\">\n      {width > 0 && (\n        <Animated.ScrollView\n          ref={ref}\n          horizontal\n          onScroll={onScroll}\n          scrollEventThrottle={16}\n          snapToInterval={ITEM}\n          decelerationRate=\"fast\"\n          showsHorizontalScrollIndicator={false}\n          style={webSnap}\n          contentContainerStyle={{ paddingHorizontal: (width - ITEM) / 2, alignItems: 'center' }}>\n          {values.map((v, i) => (\n            <PickerItem\n              key={v}\n              index={i}\n              x={x}\n              label={String(v)}\n              onPress={() => ref.current?.scrollTo({ x: i * ITEM, animated: true })}\n            />\n          ))}\n        </Animated.ScrollView>\n      )}\n      <View\n        pointerEvents=\"none\"\n        className=\"absolute h-[43px] min-w-[96px] items-center justify-center self-center rounded-full border-[1.5px] border-primary px-5\">\n        <Text className=\"text-[18px] uppercase leading-[26px] text-primary\">\n          {values[live]} {unit}\n        </Text>\n      </View>\n    </View>\n  );\n}\n\nfunction PickerItem({\n  index,\n  x,\n  label,\n  onPress,\n}: {\n  index: number;\n  x: SharedValue<number>;\n  label: string;\n  onPress: () => void;\n}) {\n  const style = useAnimatedStyle(() => {\n    const d = (index * ITEM - x.value) / ITEM;\n    return {\n      opacity: interpolate(Math.abs(d), [0, 0.6, 1], [0, 0, 1], Extrapolation.CLAMP),\n      transform: [{ translateX: interpolate(d, [-1, 0, 1], [-PUSH, 0, PUSH], Extrapolation.CLAMP) }],\n    };\n  });\n  return (\n    <Animated.View style={[{ width: ITEM }, webSnapItem, style]}>\n      <Pressable onPress={onPress} className=\"items-center\">\n        <Text className=\"text-[18px] leading-[26px] text-muted-foreground\">{label}</Text>\n      </Pressable>\n    </Animated.View>\n  );\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:component"
+}

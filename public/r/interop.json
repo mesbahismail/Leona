@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "interop",
+  "title": "NativeWind interop",
+  "description": "Registers className support for expo-image, LinearGradient and Reanimated views.",
+  "dependencies": [
+    "expo-image",
+    "expo-linear-gradient",
+    "nativewind",
+    "react-native-reanimated",
+    "react-native-worklets"
+  ],
+  "files": [
+    {
+      "path": "mobile/src/lib/interop.ts",
+      "content": "import { Image } from 'expo-image';\nimport { LinearGradient } from 'expo-linear-gradient';\nimport { cssInterop } from 'nativewind';\nimport Animated from 'react-native-reanimated';\n\n// Let third-party and Reanimated views accept `className` like core components do.\ncssInterop(Image, { className: 'style' });\ncssInterop(LinearGradient, { className: 'style' });\ncssInterop(Animated.View, { className: 'style' });\ncssInterop(Animated.ScrollView, { className: 'style', contentContainerClassName: 'contentContainerStyle' });\n",
+      "type": "registry:lib"
+    }
+  ],
+  "type": "registry:lib"
+}

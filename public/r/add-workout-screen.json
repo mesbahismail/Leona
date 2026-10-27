@@ -1,0 +1,35 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "add-workout-screen",
+  "title": "Add workout screen",
+  "description": "Pick an exercise, a program, sets and reps.",
+  "dependencies": [
+    "@hugeicons/core-free-icons",
+    "expo-router"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/app-header.json",
+    "http://localhost:3000/r/button.json",
+    "http://localhost:3000/r/data.json",
+    "http://localhost:3000/r/icon.json",
+    "http://localhost:3000/r/icons.json",
+    "http://localhost:3000/r/input.json",
+    "http://localhost:3000/r/media-row.json",
+    "http://localhost:3000/r/screen.json",
+    "http://localhost:3000/r/section-label.json",
+    "http://localhost:3000/r/text.json",
+    "http://localhost:3000/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "mobile/src/app/add-workout.tsx",
+      "content": "import Add01Icon from '@hugeicons/core-free-icons/Add01Icon';\nimport Clock01Icon from '@hugeicons/core-free-icons/Clock01Icon';\nimport Search01Icon from '@hugeicons/core-free-icons/Search01Icon';\nimport { router, useLocalSearchParams } from 'expo-router';\nimport * as React from 'react';\nimport { ScrollView, View } from 'react-native';\n\nimport { AppHeader } from '@/components/leona/app-header';\nimport { ExercisesTabIcon } from '@/components/leona/icons';\nimport { MediaRow, Meta } from '@/components/leona/media-row';\nimport { Screen } from '@/components/leona/screen';\nimport { SectionLabel } from '@/components/leona/section-label';\nimport { Button } from '@/components/ui/button';\nimport { Icon } from '@/components/ui/icon';\nimport { Input } from '@/components/ui/input';\nimport { Text } from '@/components/ui/text';\nimport { exercises, programs } from '@/lib/data';\nimport { cn } from '@/lib/utils';\n\nexport default function AddWorkoutScreen() {\n  const params = useLocalSearchParams<{ exercise?: string }>();\n  const exercise = exercises[params.exercise ?? 'leg-raises'] ?? exercises['leg-raises'];\n  const [query, setQuery] = React.useState('');\n  const [program, setProgram] = React.useState(programs[0].id);\n  const [sets, setSets] = React.useState('1');\n  const [reps, setReps] = React.useState('3');\n  const shown = programs.filter((p) => p.name.toLowerCase().includes(query.trim().toLowerCase()));\n\n  return (\n    <Screen scroll>\n      <AppHeader title=\"Add workout\" />\n\n      <SectionLabel className=\"mt-[19px]\" textClassName=\"text-base\">\n        Workout\n      </SectionLabel>\n      <View className=\"mt-[14px] px-4\">\n        <MediaRow image={exercise.image} title={exercise.name} imageClassName=\"bg-secondary\">\n          <Text className=\"text-[12px] text-primary\">{exercise.sets}x Sets</Text>\n          <Text className=\"text-[12px] text-subtle\">{exercise.reps}x Reps</Text>\n          <Text className=\"text-[12px] text-subtle\">{exercise.rest}s Rest</Text>\n        </MediaRow>\n      </View>\n\n      <SectionLabel className=\"mt-[30px]\" textClassName=\"text-base\">\n        Program\n      </SectionLabel>\n      <View className=\"mx-4 mt-[14px] justify-center\">\n        <Input placeholder=\"Search\" value={query} onChangeText={setQuery} className=\"h-[43px] pl-[44px]\" />\n        <View pointerEvents=\"none\" className=\"absolute left-4\">\n          <Icon as={Search01Icon} size={22} className=\"text-placeholder\" />\n        </View>\n      </View>\n      <ScrollView\n        horizontal\n        showsHorizontalScrollIndicator={false}\n        className=\"mt-[16px] grow-0\"\n        contentContainerClassName=\"gap-[13px] px-4\">\n        {shown.map((p) => (\n          <MediaRow\n            key={p.id}\n            image={p.image}\n            title={p.name}\n            onPress={() => setProgram(p.id)}\n            className={cn('w-[280px] border-2 border-transparent', program === p.id && 'border-primary')}>\n            <Meta icon={ExercisesTabIcon} tone=\"primary\">{`${p.sets} Sets`}</Meta>\n            <Meta icon={Clock01Icon}>{`${p.minutes} Min`}</Meta>\n          </MediaRow>\n        ))}\n      </ScrollView>\n\n      <SectionLabel className=\"mt-[30px]\" textClassName=\"text-base\">\n        Sets & reps\n      </SectionLabel>\n      <View className=\"mt-[14px] flex-row items-center px-4\">\n        <Text className=\"text-base text-placeholder\">Sets X</Text>\n        <Input\n          value={sets}\n          onChangeText={(t) => setSets(t.replace(/\\D/g, ''))}\n          keyboardType=\"number-pad\"\n          className=\"ml-4 h-[43px] w-[105px]\"\n        />\n        <View className=\"flex-1\" />\n        <Text className=\"text-base text-placeholder\">Reps X</Text>\n        <Input\n          value={reps}\n          onChangeText={(t) => setReps(t.replace(/\\D/g, ''))}\n          keyboardType=\"number-pad\"\n          className=\"ml-[11px] h-[43px] w-[105px]\"\n        />\n      </View>\n\n      <Button className=\"mx-4 mt-[37px]\" onPress={() => router.back()}>\n        <Icon as={Add01Icon} size={22} className=\"text-primary-foreground\" />\n        <Text>Add workout</Text>\n      </Button>\n    </Screen>\n  );\n}\n",
+      "type": "registry:file",
+      "target": "app/add-workout.tsx"
+    }
+  ],
+  "categories": [
+    "screens"
+  ],
+  "type": "registry:block"
+}

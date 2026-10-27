@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "button",
+  "title": "Button",
+  "description": "Pill button with default, secondary, muted, outline, ghost and link variants, plus iOS haptics on press.",
+  "dependencies": [
+    "class-variance-authority",
+    "expo-haptics"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/text.json",
+    "http://localhost:3000/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "mobile/src/components/ui/button.tsx",
+      "content": "import { cva, type VariantProps } from 'class-variance-authority';\nimport * as Haptics from 'expo-haptics';\nimport * as React from 'react';\nimport { Platform, Pressable } from 'react-native';\n\nimport { TextClassContext } from '@/components/ui/text';\nimport { cn } from '@/lib/utils';\n\nconst buttonVariants = cva(\n  'flex-row items-center justify-center gap-3 rounded-full web:transition-opacity web:hover:opacity-90 active:opacity-80',\n  {\n    variants: {\n      variant: {\n        default: 'bg-primary',\n        secondary: 'bg-secondary',\n        muted: 'bg-muted',\n        outline: 'border border-input bg-transparent',\n        ghost: 'bg-transparent',\n        link: 'bg-transparent',\n      },\n      size: {\n        default: 'h-12 px-6',\n        sm: 'h-9 px-5',\n        lg: 'h-14 px-8',\n        icon: 'h-11 w-11',\n      },\n    },\n    defaultVariants: {\n      variant: 'default',\n      size: 'default',\n    },\n  }\n);\n\nconst buttonTextVariants = cva('font-medium text-base uppercase tracking-[0.5px]', {\n  variants: {\n    variant: {\n      default: 'text-primary-foreground',\n      secondary: 'text-secondary-foreground',\n      muted: 'text-foreground',\n      outline: 'text-subtle',\n      ghost: 'text-foreground',\n      link: 'text-primary',\n    },\n    size: {\n      default: '',\n      sm: 'text-sm',\n      lg: 'text-lg',\n      icon: '',\n    },\n  },\n  defaultVariants: {\n    variant: 'default',\n    size: 'default',\n  },\n});\n\ntype ButtonProps = React.ComponentProps<typeof Pressable> &\n  VariantProps<typeof buttonVariants> & {\n    /** Light haptic tap on iOS. On by default. */\n    haptic?: boolean;\n  };\n\nfunction Button({ className, variant, size, haptic = true, onPressIn, ...props }: ButtonProps) {\n  return (\n    <TextClassContext.Provider value={buttonTextVariants({ variant, size })}>\n      <Pressable\n        role=\"button\"\n        className={cn(props.disabled && 'opacity-50', buttonVariants({ variant, size }), className)}\n        onPressIn={(e) => {\n          if (haptic && Platform.OS === 'ios') Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);\n          onPressIn?.(e);\n        }}\n        {...props}\n      />\n    </TextClassContext.Provider>\n  );\n}\n\nexport { Button, buttonTextVariants, buttonVariants };\nexport type { ButtonProps };\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

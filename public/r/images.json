@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "images",
+  "title": "Images",
+  "description": "Every template image, loaded from the registry host.",
+  "files": [
+    {
+      "path": "registry/leona/lib/images.ts",
+      "content": "// Every image the template uses, cropped from the Leona design and hosted at http://localhost:3000/leona.\n// For offline builds, download them into assets/images and switch to { uri: 'http://localhost:3000/leona/<file>' }.\n\n/** A bundled `require()` asset or a remote image. */\nexport type ImageAsset = number | { uri: string };\n\nexport const images = {\n  welcomeHero: { uri: 'http://localhost:3000/leona/welcome-hero.jpg' },\n  logo: { uri: 'http://localhost:3000/leona/logo-lioness.png' },\n  avatar: { uri: 'http://localhost:3000/leona/avatar-frieda.png' },\n  stepsMap: { uri: 'http://localhost:3000/leona/steps-map.jpg' },\n  programHeader: { uri: 'http://localhost:3000/leona/program-header.jpg' },\n  programBackBiceps: { uri: 'http://localhost:3000/leona/program-back-biceps.jpg' },\n\n  catWarmUp: { uri: 'http://localhost:3000/leona/cat-warm-up.jpg' },\n  catCardio: { uri: 'http://localhost:3000/leona/cat-cardio.jpg' },\n  catWeightlifting: { uri: 'http://localhost:3000/leona/cat-weightlifting.jpg' },\n  catCrossfit: { uri: 'http://localhost:3000/leona/cat-crossfit.jpg' },\n  catStamina: { uri: 'http://localhost:3000/leona/cat-stamina.jpg' },\n  catMeditation: { uri: 'http://localhost:3000/leona/cat-meditation.jpg' },\n\n  goalGrowMuscles: { uri: 'http://localhost:3000/leona/goal-grow-muscles.jpg' },\n  goalBuildStamina: { uri: 'http://localhost:3000/leona/goal-build-stamina.jpg' },\n  goalLoseWeight: { uri: 'http://localhost:3000/leona/goal-lose-weight.jpg' },\n  goalInnerPeace: { uri: 'http://localhost:3000/leona/goal-inner-peace.jpg' },\n\n  exPullUps: { uri: 'http://localhost:3000/leona/ex-pull-ups.jpg' },\n  exReverseFlyers: { uri: 'http://localhost:3000/leona/ex-reverse-flyers.jpg' },\n  exRearDeltPull: { uri: 'http://localhost:3000/leona/ex-rear-delt-pull.jpg' },\n  exBentOverRows: { uri: 'http://localhost:3000/leona/ex-bent-over-rows.jpg' },\n  exBarbellDeadlift: { uri: 'http://localhost:3000/leona/ex-barbell-deadlift.jpg' },\n  exBarbellCurls: { uri: 'http://localhost:3000/leona/ex-barbell-curls.jpg' },\n  exLegRaises: { uri: 'http://localhost:3000/leona/ex-leg-raises.jpg' },\n\n  foodPancakes: { uri: 'http://localhost:3000/leona/food-pancakes.jpg' },\n  foodPancakesHero: { uri: 'http://localhost:3000/leona/food-pancakes-hero.jpg' },\n  foodMashedEggs: { uri: 'http://localhost:3000/leona/food-mashed-eggs.jpg' },\n  foodFriedChickenRice: { uri: 'http://localhost:3000/leona/food-fried-chicken-rice.jpg' },\n  foodCaesarSalad: { uri: 'http://localhost:3000/leona/food-caesar-salad.jpg' },\n} as const;\n\nexport type ImageKey = keyof typeof images;\n",
+      "type": "registry:lib"
+    }
+  ],
+  "type": "registry:lib"
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "insets",
+  "title": "Insets",
+  "description": "Safe-area insets, with iPhone-sized fallbacks for the web preview.",
+  "dependencies": [
+    "react-native-safe-area-context"
+  ],
+  "files": [
+    {
+      "path": "mobile/src/lib/insets.ts",
+      "content": "import { Platform } from 'react-native';\nimport { useSafeAreaInsets } from 'react-native-safe-area-context';\n\n/**\n * On the web preview the app is drawn inside an iPhone 15 Pro frame, so we fake\n * the device's safe-area insets there. Native devices use the real ones.\n */\nexport const WEB_DEVICE_INSETS = { top: 59, bottom: 34, left: 0, right: 0 };\n\nexport function useInsets() {\n  const insets = useSafeAreaInsets();\n  return Platform.OS === 'web' ? WEB_DEVICE_INSETS : insets;\n}\n",
+      "type": "registry:lib"
+    }
+  ],
+  "type": "registry:lib"
+}

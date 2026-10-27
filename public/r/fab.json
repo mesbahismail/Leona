@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "fab",
+  "title": "Fab",
+  "description": "Round yellow action button.",
+  "dependencies": [
+    "@hugeicons/core-free-icons"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/button.json",
+    "http://localhost:3000/r/icon.json",
+    "http://localhost:3000/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "mobile/src/components/leona/fab.tsx",
+      "content": "import Add01Icon from '@hugeicons/core-free-icons/Add01Icon';\nimport * as React from 'react';\n\nimport { Button } from '@/components/ui/button';\nimport { Icon, type IconSvgElement } from '@/components/ui/icon';\nimport { cn } from '@/lib/utils';\n\n/** The round yellow 44pt action button used next to page titles. */\nexport function Fab({\n  icon = Add01Icon,\n  onPress,\n  label,\n  className,\n}: {\n  icon?: IconSvgElement;\n  onPress?: () => void;\n  label: string;\n  className?: string;\n}) {\n  return (\n    <Button size=\"icon\" accessibilityLabel={label} onPress={onPress} className={cn('h-11 w-11', className)}>\n      <Icon as={icon} size={24} strokeWidth={1.6} className=\"text-primary-foreground\" />\n    </Button>\n  );\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:component"
+}

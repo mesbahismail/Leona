@@ -1,0 +1,24 @@
+import * as React from 'react';
+import { View } from 'react-native';
+
+import { cn } from '@/lib/utils';
+
+function Separator({
+  className,
+  orientation = 'horizontal',
+  ...props
+}: React.ComponentProps<typeof View> & { orientation?: 'horizontal' | 'vertical' }) {
+  return (
+    <View
+      role="separator"
+      className={cn(
+        'shrink-0 bg-border',
+        orientation === 'horizontal' ? 'h-px w-full' : 'h-full w-px',
+        className
+      )}
+      {...props}
+    />
+  );
+}
+
+export { Separator };

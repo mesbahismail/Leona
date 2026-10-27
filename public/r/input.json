@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "input",
+  "title": "Input",
+  "description": "Rounded text field with the Leona border and placeholder colours.",
+  "registryDependencies": [
+    "http://localhost:3000/r/theme.json",
+    "http://localhost:3000/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "mobile/src/components/ui/input.tsx",
+      "content": "import * as React from 'react';\nimport { TextInput } from 'react-native';\n\nimport { THEME } from '@/lib/theme';\nimport { cn } from '@/lib/utils';\n\nfunction Input({ className, ...props }: React.ComponentProps<typeof TextInput>) {\n  return (\n    <TextInput\n      placeholderTextColor={THEME.placeholder}\n      selectionColor={THEME.primary}\n      className={cn(\n        'h-11 rounded-xl border border-input bg-transparent px-4 font-normal text-base text-foreground',\n        'web:outline-none web:focus:border-primary',\n        props.editable === false && 'opacity-50',\n        className\n      )}\n      {...props}\n    />\n  );\n}\n\nexport { Input };\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

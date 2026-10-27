@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tabs-layout",
+  "title": "Tabs layout",
+  "description": "Five-tab navigator using the Leona tab bar.",
+  "dependencies": [
+    "expo-router"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/tab-bar.json",
+    "http://localhost:3000/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "mobile/src/app/(tabs)/_layout.tsx",
+      "content": "import { Tabs } from 'expo-router/js-tabs';\nimport * as React from 'react';\n\nimport { TabBar } from '@/components/leona/tab-bar';\nimport { THEME } from '@/lib/theme';\n\nexport default function TabsLayout() {\n  return (\n    <Tabs\n      tabBar={(props) => <TabBar {...props} />}\n      screenOptions={{\n        headerShown: false,\n        sceneStyle: { backgroundColor: THEME.background },\n        animation: 'fade',\n      }}>\n      <Tabs.Screen name=\"home\" />\n      <Tabs.Screen name=\"schedule\" />\n      <Tabs.Screen name=\"nutrition\" />\n      <Tabs.Screen name=\"exercises\" />\n      <Tabs.Screen name=\"profile\" />\n    </Tabs>\n  );\n}\n",
+      "type": "registry:file",
+      "target": "app/(tabs)/_layout.tsx"
+    }
+  ],
+  "categories": [
+    "screens"
+  ],
+  "type": "registry:block"
+}

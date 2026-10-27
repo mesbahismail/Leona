@@ -1,0 +1,35 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "exercises-screen",
+  "title": "Exercises screen",
+  "description": "Searchable grid of workout categories.",
+  "dependencies": [
+    "@hugeicons/core-free-icons",
+    "expo-image",
+    "expo-router"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/data.json",
+    "http://localhost:3000/r/date-header.json",
+    "http://localhost:3000/r/fab.json",
+    "http://localhost:3000/r/icon.json",
+    "http://localhost:3000/r/input.json",
+    "http://localhost:3000/r/page-title.json",
+    "http://localhost:3000/r/screen.json",
+    "http://localhost:3000/r/tab-bar.json",
+    "http://localhost:3000/r/text.json",
+    "http://localhost:3000/r/tabs-layout.json"
+  ],
+  "files": [
+    {
+      "path": "mobile/src/app/(tabs)/exercises.tsx",
+      "content": "import Search01Icon from '@hugeicons/core-free-icons/Search01Icon';\nimport { Image } from 'expo-image';\nimport { router } from 'expo-router';\nimport * as React from 'react';\nimport { Pressable, View } from 'react-native';\n\nimport { DateHeader } from '@/components/leona/date-header';\nimport { Fab } from '@/components/leona/fab';\nimport { PageTitle } from '@/components/leona/page-title';\nimport { Screen } from '@/components/leona/screen';\nimport { TAB_BAR_HEIGHT } from '@/components/leona/tab-bar';\nimport { Icon } from '@/components/ui/icon';\nimport { Input } from '@/components/ui/input';\nimport { Text } from '@/components/ui/text';\nimport { categories } from '@/lib/data';\n\nexport default function ExercisesScreen() {\n  const [query, setQuery] = React.useState('');\n  const shown = categories.filter((c) => c.name.toLowerCase().includes(query.trim().toLowerCase()));\n\n  return (\n    <Screen scroll bottomInset={TAB_BAR_HEIGHT}>\n      <DateHeader />\n      <PageTitle title=\"Exercises\">\n        <Fab label=\"Add workout\" onPress={() => router.push('/add-workout')} />\n      </PageTitle>\n\n      <View className=\"mx-4 mt-[17px] justify-center\">\n        <Input\n          placeholder=\"Search\"\n          value={query}\n          onChangeText={setQuery}\n          returnKeyType=\"search\"\n          className=\"h-[43px] pl-[44px]\"\n        />\n        <View pointerEvents=\"none\" className=\"absolute left-4\">\n          <Icon as={Search01Icon} size={22} className=\"text-placeholder\" />\n        </View>\n      </View>\n\n      <View className=\"mt-[28.5px] flex-row flex-wrap justify-between gap-y-[12px] px-4\">\n        {shown.map((c) => (\n          <Pressable\n            key={c.id}\n            onPress={() => router.push({ pathname: '/program/[id]', params: { id: 'back-biceps', category: c.name } })}\n            className=\"h-[147.5px] w-[48.2%] overflow-hidden rounded-2xl border border-border bg-card active:opacity-90\">\n            <Image source={c.image} contentFit=\"cover\" contentPosition=\"bottom\" className=\"absolute inset-0\" />\n            <Text className=\"ml-4 mt-[13px] font-semibold text-[18px] uppercase leading-[26px] tracking-[0.5px]\">\n              {c.name}\n            </Text>\n          </Pressable>\n        ))}\n      </View>\n    </Screen>\n  );\n}\n",
+      "type": "registry:file",
+      "target": "app/(tabs)/exercises.tsx"
+    }
+  ],
+  "categories": [
+    "screens"
+  ],
+  "type": "registry:block"
+}

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "welcome-screen",
+  "title": "Welcome screen",
+  "description": "Full-bleed hero with the Leona logo, tagline and Join us / Login buttons.",
+  "dependencies": [
+    "expo-image",
+    "expo-linear-gradient",
+    "expo-router",
+    "react-native-reanimated",
+    "react-native-worklets"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/button.json",
+    "http://localhost:3000/r/images.json",
+    "http://localhost:3000/r/insets.json",
+    "http://localhost:3000/r/text.json"
+  ],
+  "files": [
+    {
+      "path": "mobile/src/app/index.tsx",
+      "content": "import { Image } from 'expo-image';\nimport { LinearGradient } from 'expo-linear-gradient';\nimport { router } from 'expo-router';\nimport * as React from 'react';\nimport { View } from 'react-native';\nimport Animated, { FadeInDown } from 'react-native-reanimated';\n\nimport { Button } from '@/components/ui/button';\nimport { Text } from '@/components/ui/text';\nimport { images } from '@/lib/images';\nimport { useInsets } from '@/lib/insets';\n\nexport default function WelcomeScreen() {\n  const insets = useInsets();\n  return (\n    <View className=\"flex-1 bg-background\">\n      <Image source={images.welcomeHero} contentFit=\"cover\" className=\"absolute inset-0\" />\n      <LinearGradient\n        colors={['rgba(0,0,0,0)', 'rgba(10,11,12,0.35)']}\n        locations={[0.55, 1]}\n        className=\"absolute inset-0\"\n      />\n\n      <View style={{ marginTop: insets.top + 21 }} className=\"ml-4 h-[100px] w-[100px] overflow-hidden rounded-[24px]\">\n        <LinearGradient\n          colors={['rgba(150,147,143,0.92)', 'rgba(74,72,70,0.92)']}\n          start={{ x: 0, y: 0 }}\n          end={{ x: 1, y: 1 }}\n          className=\"absolute inset-0\"\n        />\n        <Image source={images.logo} contentFit=\"contain\" className=\"h-full w-full\" />\n      </View>\n\n      <View className=\"flex-1 justify-end px-4\" style={{ paddingBottom: insets.bottom + 66 }}>\n        <Animated.View entering={FadeInDown.duration(600).delay(100)}>\n          <Text className=\"font-semibold text-[48px] leading-[56px] tracking-[-1px]\">LEONA</Text>\n          <Text className=\"mt-[9px] text-[21.5px] uppercase leading-[30px] tracking-[1.3px] text-[#c4c4c4]\">\n            A champion is someone who gets up when he can't.\n          </Text>\n        </Animated.View>\n        <Animated.View entering={FadeInDown.duration(600).delay(250)} className=\"mt-[35px] flex-row gap-3\">\n          <Button className=\"flex-1\" onPress={() => router.push('/sign-up')}>\n            <Text>Join us</Text>\n          </Button>\n          <Button variant=\"muted\" className=\"flex-1 bg-[#454645]/90\" onPress={() => router.push('/login')}>\n            <Text>Login</Text>\n          </Button>\n        </Animated.View>\n      </View>\n    </View>\n  );\n}\n",
+      "type": "registry:file",
+      "target": "app/index.tsx"
+    }
+  ],
+  "categories": [
+    "screens"
+  ],
+  "type": "registry:block"
+}

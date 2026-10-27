@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "login-screen",
+  "title": "Login screen",
+  "description": "Username and password login with forgot password and Google sign-in.",
+  "dependencies": [
+    "@hugeicons/core-free-icons",
+    "expo-router"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/app-header.json",
+    "http://localhost:3000/r/button.json",
+    "http://localhost:3000/r/icon.json",
+    "http://localhost:3000/r/icons.json",
+    "http://localhost:3000/r/input.json",
+    "http://localhost:3000/r/screen.json",
+    "http://localhost:3000/r/text.json"
+  ],
+  "files": [
+    {
+      "path": "mobile/src/app/login.tsx",
+      "content": "import SquareLock02Icon from '@hugeicons/core-free-icons/SquareLock02Icon';\nimport { router } from 'expo-router';\nimport * as React from 'react';\nimport { Pressable, View } from 'react-native';\n\nimport { AppHeader } from '@/components/leona/app-header';\nimport { GoogleGIcon } from '@/components/leona/icons';\nimport { Screen } from '@/components/leona/screen';\nimport { Button } from '@/components/ui/button';\nimport { Icon } from '@/components/ui/icon';\nimport { Input } from '@/components/ui/input';\nimport { Text } from '@/components/ui/text';\n\nexport default function LoginScreen() {\n  const [username, setUsername] = React.useState('');\n  const [password, setPassword] = React.useState('');\n  const enter = () => router.replace('/home');\n\n  return (\n    <Screen scroll>\n      <AppHeader title=\"Login\" />\n      <View className=\"px-[18px]\">\n        <Text variant=\"title\" className=\"mt-[106px] text-center uppercase tracking-[1.5px]\">\n          Welcome back\n        </Text>\n        <View className=\"mt-[36px] gap-4\">\n          <Input\n            placeholder=\"Username\"\n            value={username}\n            onChangeText={setUsername}\n            autoCapitalize=\"none\"\n            autoComplete=\"username\"\n            textContentType=\"username\"\n          />\n          <Input\n            placeholder=\"Password\"\n            value={password}\n            onChangeText={setPassword}\n            secureTextEntry\n            autoComplete=\"password\"\n            textContentType=\"password\"\n            onSubmitEditing={enter}\n          />\n        </View>\n        <Pressable\n          onPress={() => router.push('/recover-password')}\n          className=\"mt-[19px] flex-row items-center gap-2 self-start pl-1.5 active:opacity-60\">\n          <Icon as={SquareLock02Icon} size={18} className=\"text-placeholder\" />\n          <Text className=\"text-base uppercase tracking-[1px] text-placeholder\">Forgot password?</Text>\n        </Pressable>\n        <Button className=\"mt-[21px]\" onPress={enter}>\n          <Text>Login</Text>\n        </Button>\n        <View className=\"mt-[26px] flex-row items-center justify-center gap-4\">\n          <View className=\"h-px w-10 bg-border\" />\n          <Text className=\"text-sm text-placeholder\">OR</Text>\n          <View className=\"h-px w-10 bg-border\" />\n        </View>\n        <Button variant=\"muted\" className=\"mt-[27px] bg-[#3c3e3f]\" onPress={enter}>\n          <Icon as={GoogleGIcon} size={22} className=\"text-foreground\" />\n          <Text>Sign in with Google</Text>\n        </Button>\n      </View>\n    </Screen>\n  );\n}\n",
+      "type": "registry:file",
+      "target": "app/login.tsx"
+    }
+  ],
+  "categories": [
+    "screens"
+  ],
+  "type": "registry:block"
+}

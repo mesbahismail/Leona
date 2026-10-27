@@ -1,0 +1,33 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Leona theme — sampled from the design. Dark-only, so :root holds the dark palette. */
+@layer base {
+  :root {
+    --background: 210 10.5% 7.5%;
+    --foreground: 0 0% 100%;
+    --card: 220 10.3% 17.1%;
+    --card-foreground: 0 0% 100%;
+    --popover: 210 8.9% 22%;
+    --popover-foreground: 0 0% 100%;
+    --primary: 38 98.1% 58%;
+    --primary-foreground: 0 0% 8.6%;
+    --secondary: 207 9.9% 21.8%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 210 3.3% 23.5%;
+    --muted-foreground: 216 4.3% 54.9%;
+    --accent: 214 8.6% 36.5%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 349 93% 60.6%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 206 6.3% 21.8%;
+    --input: 216 3.3% 30%;
+    --ring: 38 98.1% 58%;
+    --subtle: 204 5.2% 62.4%;
+    --placeholder: 200 2% 70%;
+    --success: 149 83.3% 44.7%;
+    --info: 208 90.7% 53.5%;
+    --radius: 16px;
+  }
+}

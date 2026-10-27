@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "media-row",
+  "title": "Media row",
+  "description": "Card row with a thumbnail, title and meta line, used for exercises, meals and programs.",
+  "dependencies": [
+    "expo-image"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/icon.json",
+    "http://localhost:3000/r/images.json",
+    "http://localhost:3000/r/text.json",
+    "http://localhost:3000/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "mobile/src/components/leona/media-row.tsx",
+      "content": "import { Image } from 'expo-image';\nimport * as React from 'react';\nimport { Pressable, View } from 'react-native';\n\nimport { Icon, type IconSvgElement } from '@/components/ui/icon';\nimport { Text } from '@/components/ui/text';\nimport type { ImageAsset } from '@/lib/images';\nimport { cn } from '@/lib/utils';\n\ntype MediaRowProps = {\n  image: ImageAsset;\n  title: string;\n  /** Meta chips under the title. */\n  children?: React.ReactNode;\n  /** Right-hand slot, e.g. a status icon. */\n  trailing?: React.ReactNode;\n  onPress?: () => void;\n  className?: string;\n  imageClassName?: string;\n};\n\n/** Card row with a 100pt thumbnail on the left: exercises, meals, programs. */\nexport function MediaRow({\n  image,\n  title,\n  children,\n  trailing,\n  onPress,\n  className,\n  imageClassName,\n}: MediaRowProps) {\n  return (\n    <Pressable\n      onPress={onPress}\n      disabled={!onPress}\n      className={cn(\n        'h-[72px] flex-row items-center overflow-hidden rounded-2xl bg-card active:opacity-80',\n        className\n      )}>\n      <Image source={image} contentFit=\"cover\" className={cn('h-full w-[100px]', imageClassName)} />\n      <View className=\"flex-1 justify-center gap-[3px] pl-4 pr-2\">\n        <Text className=\"text-[14.5px] leading-[22px]\" numberOfLines={1}>\n          {title}\n        </Text>\n        {children && <View className=\"flex-row items-center gap-[10px]\">{children}</View>}\n      </View>\n      {trailing && <View className=\"pr-4\">{trailing}</View>}\n    </Pressable>\n  );\n}\n\n/** Small icon + label used in MediaRow meta lines. */\nexport function Meta({\n  icon,\n  children,\n  tone = 'muted',\n  className,\n}: {\n  icon?: IconSvgElement;\n  children: React.ReactNode;\n  tone?: 'muted' | 'primary';\n  className?: string;\n}) {\n  const color = tone === 'primary' ? 'text-primary' : 'text-subtle';\n  return (\n    <View className={cn('flex-row items-center gap-[5px]', className)}>\n      {icon && <Icon as={icon} size={15} className={color} />}\n      <Text className={cn('text-[11.5px] leading-[18px]', color)}>{children}</Text>\n    </View>\n  );\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:component"
+}

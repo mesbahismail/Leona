@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "card",
+  "title": "Card",
+  "description": "Card surface with header, title, description, content and footer parts.",
+  "registryDependencies": [
+    "http://localhost:3000/r/text.json",
+    "http://localhost:3000/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "mobile/src/components/ui/card.tsx",
+      "content": "import * as React from 'react';\nimport { View } from 'react-native';\n\nimport { Text } from '@/components/ui/text';\nimport { cn } from '@/lib/utils';\n\nfunction Card({ className, ...props }: React.ComponentProps<typeof View>) {\n  return (\n    <View\n      className={cn('overflow-hidden rounded-2xl border border-border bg-card', className)}\n      {...props}\n    />\n  );\n}\n\nfunction CardTitle({ className, ...props }: React.ComponentProps<typeof Text>) {\n  return <Text className={cn('text-[15px] leading-6 text-card-foreground', className)} {...props} />;\n}\n\nexport { Card, CardTitle };\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

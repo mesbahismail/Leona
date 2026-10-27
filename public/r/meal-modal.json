@@ -1,0 +1,34 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "meal-modal",
+  "title": "Meal modal",
+  "description": "Meal details with a photo carousel, nutrients grid and add to meals.",
+  "dependencies": [
+    "@hugeicons/core-free-icons",
+    "expo-image",
+    "expo-router"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/badge.json",
+    "http://localhost:3000/r/button.json",
+    "http://localhost:3000/r/data.json",
+    "http://localhost:3000/r/icon.json",
+    "http://localhost:3000/r/modal-card.json",
+    "http://localhost:3000/r/section-label.json",
+    "http://localhost:3000/r/store.json",
+    "http://localhost:3000/r/text.json",
+    "http://localhost:3000/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "mobile/src/app/meal/[id].tsx",
+      "content": "import Add01Icon from '@hugeicons/core-free-icons/Add01Icon';\nimport Clock01Icon from '@hugeicons/core-free-icons/Clock01Icon';\nimport FireIcon from '@hugeicons/core-free-icons/FireIcon';\nimport StarIcon from '@hugeicons/core-free-icons/StarIcon';\nimport { Image } from 'expo-image';\nimport { router, useLocalSearchParams } from 'expo-router';\nimport * as React from 'react';\nimport { ScrollView, View, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';\n\nimport { ModalCard } from '@/components/leona/modal-card';\nimport { SectionLabel } from '@/components/leona/section-label';\nimport { Badge } from '@/components/ui/badge';\nimport { Button } from '@/components/ui/button';\nimport { Icon } from '@/components/ui/icon';\nimport { Text } from '@/components/ui/text';\nimport { meals } from '@/lib/data';\nimport { useLeona } from '@/lib/store';\nimport { cn } from '@/lib/utils';\n\nexport default function MealModal() {\n  const { id } = useLocalSearchParams<{ id: string }>();\n  const meal = meals[id] ?? meals.pancakes;\n  const { eaten, toggleEaten } = useLeona();\n  const [width, setWidth] = React.useState(0);\n  const [page, setPage] = React.useState(0);\n  const pages = meal.hero.length > 1 ? meal.hero : [meal.hero[0], meal.image];\n\n  const onScroll = (e: NativeSyntheticEvent<NativeScrollEvent>) => {\n    if (width) setPage(Math.round(e.nativeEvent.contentOffset.x / width));\n  };\n\n  return (\n    <ModalCard>\n      <View className=\"h-[264px]\" onLayout={(e) => setWidth(e.nativeEvent.layout.width)}>\n        {width > 0 && (\n          <ScrollView horizontal pagingEnabled showsHorizontalScrollIndicator={false} onScroll={onScroll} scrollEventThrottle={32}>\n            {pages.map((src, i) => (\n              <Image key={i} source={src} contentFit=\"cover\" style={{ width, height: 264 }} />\n            ))}\n          </ScrollView>\n        )}\n        <View className=\"absolute bottom-[38px] h-[22px] flex-row items-center gap-1 self-center rounded-full bg-[#5a4c43]/80 px-2\">\n          {pages.map((_, i) => (\n            <View\n              key={i}\n              className={cn('h-2 w-2 rounded-full border border-white', i === page && 'bg-white')}\n            />\n          ))}\n        </View>\n      </View>\n\n      <View className=\"-mt-6 rounded-t-3xl bg-popover px-5 pb-5 pt-4\">\n        <Text variant=\"title\" className=\"font-medium\">\n          {meal.name}\n        </Text>\n        <View className=\"mt-[13px] flex-row gap-2\">\n          <Badge variant=\"accent\" className=\"h-[26px] px-3\">\n            <Icon as={FireIcon} size={18} />\n            <Text className=\"text-[13px]\">{meal.kcal} Kcal</Text>\n          </Badge>\n          <Badge variant=\"accent\" className=\"h-[26px] px-3\">\n            <Icon as={Clock01Icon} size={18} />\n            <Text className=\"text-[13px]\">{meal.minutes} Min</Text>\n          </Badge>\n          <Badge variant=\"accent\" className=\"h-[26px] px-3\">\n            <Icon as={StarIcon} size={18} />\n            <Text className=\"text-[13px]\">{meal.rating}</Text>\n          </Badge>\n        </View>\n\n        <SectionLabel className=\"mt-[18px] px-0\" textClassName=\"text-[15px] text-subtle\">\n          Nutrients per 100 grams\n        </SectionLabel>\n        <View className=\"mt-[16px] flex-row flex-wrap justify-between gap-y-2\">\n          {meal.nutrients.map((n) => (\n            <View key={n.label} className=\"h-[58px] w-[31.8%] justify-center rounded-[10px] bg-card px-2.5\">\n              <Text className=\"font-medium text-xs uppercase leading-[18px] tracking-[0.5px]\">{n.label}</Text>\n              <Text className=\"font-medium text-[17px] uppercase leading-6 text-primary\">{n.value}</Text>\n            </View>\n          ))}\n        </View>\n\n        <Button\n          className=\"mt-5\"\n          onPress={() => {\n            if (!eaten[meal.id]) toggleEaten(meal.id);\n            router.back();\n          }}>\n          <Icon as={Add01Icon} size={22} className=\"text-primary-foreground\" />\n          <Text>{eaten[meal.id] ? 'Added to meals' : 'Add to meals'}</Text>\n        </Button>\n      </View>\n    </ModalCard>\n  );\n}\n",
+      "type": "registry:file",
+      "target": "app/meal/[id].tsx"
+    }
+  ],
+  "categories": [
+    "screens"
+  ],
+  "type": "registry:block"
+}

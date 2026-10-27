@@ -1,0 +1,1419 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "leona",
+  "homepage": "http://localhost:3000",
+  "items": [
+    {
+      "name": "leona-theme",
+      "type": "registry:theme",
+      "title": "Leona theme",
+      "description": "Dark charcoal and amber palette, Poppins font families and 16px radius, as shadcn CSS variables. Dark only.",
+      "cssVars": {
+        "light": {
+          "background": "210 10.5% 7.5%",
+          "foreground": "0 0% 100%",
+          "card": "220 10.3% 17.1%",
+          "card-foreground": "0 0% 100%",
+          "popover": "210 8.9% 22%",
+          "popover-foreground": "0 0% 100%",
+          "primary": "38 98.1% 58%",
+          "primary-foreground": "0 0% 8.6%",
+          "secondary": "207 9.9% 21.8%",
+          "secondary-foreground": "0 0% 100%",
+          "muted": "210 3.3% 23.5%",
+          "muted-foreground": "216 4.3% 54.9%",
+          "accent": "214 8.6% 36.5%",
+          "accent-foreground": "0 0% 100%",
+          "destructive": "349 93% 60.6%",
+          "destructive-foreground": "0 0% 100%",
+          "border": "206 6.3% 21.8%",
+          "input": "216 3.3% 30%",
+          "ring": "38 98.1% 58%",
+          "subtle": "204 5.2% 62.4%",
+          "placeholder": "200 2% 70%",
+          "success": "149 83.3% 44.7%",
+          "info": "208 90.7% 53.5%",
+          "radius": "16px"
+        },
+        "dark": {
+          "background": "210 10.5% 7.5%",
+          "foreground": "0 0% 100%",
+          "card": "220 10.3% 17.1%",
+          "card-foreground": "0 0% 100%",
+          "popover": "210 8.9% 22%",
+          "popover-foreground": "0 0% 100%",
+          "primary": "38 98.1% 58%",
+          "primary-foreground": "0 0% 8.6%",
+          "secondary": "207 9.9% 21.8%",
+          "secondary-foreground": "0 0% 100%",
+          "muted": "210 3.3% 23.5%",
+          "muted-foreground": "216 4.3% 54.9%",
+          "accent": "214 8.6% 36.5%",
+          "accent-foreground": "0 0% 100%",
+          "destructive": "349 93% 60.6%",
+          "destructive-foreground": "0 0% 100%",
+          "border": "206 6.3% 21.8%",
+          "input": "216 3.3% 30%",
+          "ring": "38 98.1% 58%",
+          "subtle": "204 5.2% 62.4%",
+          "placeholder": "200 2% 70%",
+          "success": "149 83.3% 44.7%",
+          "info": "208 90.7% 53.5%",
+          "radius": "16px"
+        }
+      },
+      "tailwind": {
+        "config": {
+          "theme": {
+            "extend": {
+              "colors": {
+                "border": "hsl(var(--border))",
+                "input": "hsl(var(--input))",
+                "ring": "hsl(var(--ring))",
+                "background": "hsl(var(--background))",
+                "foreground": "hsl(var(--foreground))",
+                "primary": {
+                  "DEFAULT": "hsl(var(--primary))",
+                  "foreground": "hsl(var(--primary-foreground))"
+                },
+                "secondary": {
+                  "DEFAULT": "hsl(var(--secondary))",
+                  "foreground": "hsl(var(--secondary-foreground))"
+                },
+                "destructive": {
+                  "DEFAULT": "hsl(var(--destructive))",
+                  "foreground": "hsl(var(--destructive-foreground))"
+                },
+                "muted": {
+                  "DEFAULT": "hsl(var(--muted))",
+                  "foreground": "hsl(var(--muted-foreground))"
+                },
+                "accent": {
+                  "DEFAULT": "hsl(var(--accent))",
+                  "foreground": "hsl(var(--accent-foreground))"
+                },
+                "popover": {
+                  "DEFAULT": "hsl(var(--popover))",
+                  "foreground": "hsl(var(--popover-foreground))"
+                },
+                "card": {
+                  "DEFAULT": "hsl(var(--card))",
+                  "foreground": "hsl(var(--card-foreground))"
+                },
+                "subtle": "hsl(var(--subtle))",
+                "placeholder": "hsl(var(--placeholder))",
+                "success": "hsl(var(--success))",
+                "info": "hsl(var(--info))"
+              },
+              "fontFamily": {
+                "light": [
+                  "Poppins_300Light"
+                ],
+                "normal": [
+                  "Poppins_400Regular"
+                ],
+                "medium": [
+                  "Poppins_500Medium"
+                ],
+                "semibold": [
+                  "Poppins_600SemiBold"
+                ],
+                "bold": [
+                  "Poppins_700Bold"
+                ]
+              },
+              "borderRadius": {
+                "lg": "var(--radius)",
+                "md": "calc(var(--radius) - 4px)",
+                "sm": "calc(var(--radius) - 8px)"
+              }
+            }
+          }
+        }
+      },
+      "docs": "Leona maps font weights to Poppins families, so set corePlugins: { fontWeight: false } and darkMode: \"class\" in tailwind.config.js."
+    },
+    {
+      "name": "leona-config",
+      "type": "registry:item",
+      "title": "Leona NativeWind config",
+      "description": "tailwind.config.js, babel.config.js, metro.config.js, src/global.css and NativeWind types for a new Expo app.",
+      "dependencies": [
+        "nativewind",
+        "tailwindcss-animate",
+        "react-native-reanimated",
+        "react-native-worklets",
+        "react-native-safe-area-context"
+      ],
+      "devDependencies": [
+        "tailwindcss@^3.4.17",
+        "babel-preset-expo"
+      ],
+      "files": [
+        {
+          "path": "mobile/tailwind.config.js",
+          "type": "registry:file",
+          "target": "~/tailwind.config.js"
+        },
+        {
+          "path": "mobile/babel.config.js",
+          "type": "registry:file",
+          "target": "~/babel.config.js"
+        },
+        {
+          "path": "mobile/metro.config.js",
+          "type": "registry:file",
+          "target": "~/metro.config.js"
+        },
+        {
+          "path": "mobile/nativewind-env.d.ts",
+          "type": "registry:file",
+          "target": "~/nativewind-env.d.ts"
+        },
+        {
+          "path": "mobile/src/global.css",
+          "type": "registry:file",
+          "target": "~/src/global.css"
+        }
+      ]
+    },
+    {
+      "name": "utils",
+      "type": "registry:lib",
+      "title": "Utils",
+      "description": "The cn() helper: clsx plus tailwind-merge.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "mobile/src/lib/utils.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "theme",
+      "type": "registry:lib",
+      "title": "Theme colours",
+      "description": "JS copy of the Leona tokens for SVG, gradients and navigation themes.",
+      "files": [
+        {
+          "path": "mobile/src/lib/theme.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "insets",
+      "type": "registry:lib",
+      "title": "Insets",
+      "description": "Safe-area insets, with iPhone-sized fallbacks for the web preview.",
+      "dependencies": [
+        "react-native-safe-area-context"
+      ],
+      "files": [
+        {
+          "path": "mobile/src/lib/insets.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "interop",
+      "type": "registry:lib",
+      "title": "NativeWind interop",
+      "description": "Registers className support for expo-image, LinearGradient and Reanimated views.",
+      "dependencies": [
+        "expo-image",
+        "expo-linear-gradient",
+        "nativewind",
+        "react-native-reanimated",
+        "react-native-worklets"
+      ],
+      "files": [
+        {
+          "path": "mobile/src/lib/interop.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "images",
+      "type": "registry:lib",
+      "title": "Images",
+      "description": "Every template image, loaded from the registry host.",
+      "files": [
+        {
+          "path": "registry/leona/lib/images.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "data",
+      "type": "registry:lib",
+      "title": "Mock data",
+      "description": "User, health metrics, programs, meals, schedule, goals, devices and notifications.",
+      "registryDependencies": [
+        "http://localhost:3000/r/images.json"
+      ],
+      "files": [
+        {
+          "path": "mobile/src/lib/data.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "store",
+      "type": "registry:lib",
+      "title": "App state",
+      "description": "React context for goals, eaten meals, notifications and connected devices.",
+      "registryDependencies": [
+        "http://localhost:3000/r/data.json"
+      ],
+      "files": [
+        {
+          "path": "mobile/src/lib/store.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "text",
+      "type": "registry:ui",
+      "title": "Text",
+      "description": "Poppins typography with display, title, heading, label and muted variants. Parents set child text styles through TextClassContext.",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "mobile/src/components/ui/text.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "Pill button with default, secondary, muted, outline, ghost and link variants, plus iOS haptics on press.",
+      "dependencies": [
+        "class-variance-authority",
+        "expo-haptics"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/text.json",
+        "http://localhost:3000/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "mobile/src/components/ui/button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "description": "Rounded text field with the Leona border and placeholder colours.",
+      "registryDependencies": [
+        "http://localhost:3000/r/theme.json",
+        "http://localhost:3000/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "mobile/src/components/ui/input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "icon",
+      "type": "registry:ui",
+      "title": "Icon",
+      "description": "Hugeicons wrapper that takes its colour from a text-* class on iOS, Android and web.",
+      "dependencies": [
+        "@hugeicons/react-native",
+        "react-native-svg"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/theme.json",
+        "http://localhost:3000/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "mobile/src/components/ui/icon.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "description": "Card surface with header, title, description, content and footer parts.",
+      "registryDependencies": [
+        "http://localhost:3000/r/text.json",
+        "http://localhost:3000/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "mobile/src/components/ui/card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "description": "Rounded checkbox with a yellow checked state.",
+      "dependencies": [
+        "@hugeicons/core-free-icons"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/icon.json",
+        "http://localhost:3000/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "mobile/src/components/ui/checkbox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "separator",
+      "type": "registry:ui",
+      "title": "Separator",
+      "description": "Horizontal or vertical hairline divider.",
+      "registryDependencies": [
+        "http://localhost:3000/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "mobile/src/components/ui/separator.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "Pill badge in default, secondary, accent, soft and outline variants, including a dot size.",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/text.json",
+        "http://localhost:3000/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "mobile/src/components/ui/badge.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "progress",
+      "type": "registry:ui",
+      "title": "Progress",
+      "description": "Animated progress bar used by the sign-up steps.",
+      "dependencies": [
+        "react-native-reanimated",
+        "react-native-worklets"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "mobile/src/components/ui/progress.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "icons",
+      "type": "registry:component",
+      "title": "Leona icons",
+      "description": "Custom tab bar icons (health, schedule, exercises), the more-dots icon and the Google G.",
+      "dependencies": [
+        "@hugeicons/react-native",
+        "react-native-svg"
+      ],
+      "files": [
+        {
+          "path": "mobile/src/components/leona/icons.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "screen",
+      "type": "registry:component",
+      "title": "Screen",
+      "description": "Full-screen gradient background with safe-area padding and an optional scroll view.",
+      "dependencies": [
+        "expo-linear-gradient"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/insets.json",
+        "http://localhost:3000/r/theme.json",
+        "http://localhost:3000/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "mobile/src/components/leona/screen.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "app-header",
+      "type": "registry:component",
+      "title": "App header",
+      "description": "Back chevron, centred uppercase title and an optional right-hand text action.",
+      "dependencies": [
+        "@hugeicons/core-free-icons",
+        "expo-router"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/icon.json",
+        "http://localhost:3000/r/text.json",
+        "http://localhost:3000/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "mobile/src/components/leona/app-header.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "date-header",
+      "type": "registry:component",
+      "title": "Date header",
+      "description": "Calendar date on the left and a notification bell with an unread dot.",
+      "dependencies": [
+        "@hugeicons/core-free-icons",
+        "expo-router"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/data.json",
+        "http://localhost:3000/r/icon.json",
+        "http://localhost:3000/r/text.json"
+      ],
+      "files": [
+        {
+          "path": "mobile/src/components/leona/date-header.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "page-title",
+      "type": "registry:component",
+      "title": "Page title",
+      "description": "Large page title with a slot for round action buttons.",
+      "registryDependencies": [
+        "http://localhost:3000/r/text.json",
+        "http://localhost:3000/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "mobile/src/components/leona/page-title.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "fab",
+      "type": "registry:component",
+      "title": "Fab",
+      "description": "Round yellow action button.",
+      "dependencies": [
+        "@hugeicons/core-free-icons"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/button.json",
+        "http://localhost:3000/r/icon.json",
+        "http://localhost:3000/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "mobile/src/components/leona/fab.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "section-label",
+      "type": "registry:component",
+      "title": "Section label",
+      "description": "Uppercase muted label followed by a rule that fills the row.",
+      "registryDependencies": [
+        "http://localhost:3000/r/text.json",
+        "http://localhost:3000/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "mobile/src/components/leona/section-label.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "media-row",
+      "type": "registry:component",
+      "title": "Media row",
+      "description": "Card row with a thumbnail, title and meta line, used for exercises, meals and programs.",
+      "dependencies": [
+        "expo-image"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/icon.json",
+        "http://localhost:3000/r/images.json",
+        "http://localhost:3000/r/text.json",
+        "http://localhost:3000/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "mobile/src/components/leona/media-row.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "day-tabs",
+      "type": "registry:component",
+      "title": "Day tabs",
+      "description": "Horizontally scrolling day selector with a yellow active pill.",
+      "registryDependencies": [
+        "http://localhost:3000/r/text.json",
+        "http://localhost:3000/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "mobile/src/components/leona/day-tabs.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "tab-bar",
+      "type": "registry:component",
+      "title": "Tab bar",
+      "description": "Rounded bottom tab bar with a sliding yellow indicator.",
+      "dependencies": [
+        "@hugeicons/core-free-icons",
+        "expo-haptics",
+        "expo-router",
+        "react-native-reanimated",
+        "react-native-worklets"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/icon.json",
+        "http://localhost:3000/r/icons.json",
+        "http://localhost:3000/r/insets.json",
+        "http://localhost:3000/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "mobile/src/components/leona/tab-bar.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "device-row",
+      "type": "registry:component",
+      "title": "Device row",
+      "description": "Paired device row with a connect pill or a more-options button.",
+      "dependencies": [
+        "@hugeicons/core-free-icons"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/button.json",
+        "http://localhost:3000/r/data.json",
+        "http://localhost:3000/r/icon.json",
+        "http://localhost:3000/r/icons.json",
+        "http://localhost:3000/r/text.json",
+        "http://localhost:3000/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "mobile/src/components/leona/device-row.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "charts",
+      "type": "registry:component",
+      "title": "Health charts",
+      "description": "Step bars, heart-rate wave, oxygen area chart and calorie ring, drawn with react-native-svg.",
+      "dependencies": [
+        "react-native-svg"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/text.json",
+        "http://localhost:3000/r/theme.json",
+        "http://localhost:3000/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "mobile/src/components/leona/charts.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "wave-gauge",
+      "type": "registry:component",
+      "title": "Wave gauge",
+      "description": "Animated liquid-fill circle for calorie progress.",
+      "dependencies": [
+        "react-native-reanimated",
+        "react-native-svg",
+        "react-native-worklets"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "mobile/src/components/leona/wave-gauge.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "pin-input",
+      "type": "registry:component",
+      "title": "PIN input",
+      "description": "Four-digit PIN entry with round cells.",
+      "registryDependencies": [
+        "http://localhost:3000/r/text.json",
+        "http://localhost:3000/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "mobile/src/components/leona/pin-input.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "value-picker",
+      "type": "registry:component",
+      "title": "Value picker",
+      "description": "Snapping horizontal number picker with a highlighted pill, used for height and weight.",
+      "dependencies": [
+        "react-native-reanimated",
+        "react-native-worklets"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/text.json"
+      ],
+      "files": [
+        {
+          "path": "mobile/src/components/leona/value-picker.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "modal-card",
+      "type": "registry:component",
+      "title": "Modal card",
+      "description": "Blurred backdrop, zoom-in card and close button for transparent modal routes.",
+      "dependencies": [
+        "@hugeicons/core-free-icons",
+        "expo-blur",
+        "expo-router",
+        "react-native-reanimated",
+        "react-native-worklets"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/icon.json",
+        "http://localhost:3000/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "mobile/src/components/leona/modal-card.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "device-chrome",
+      "type": "registry:component",
+      "title": "Device chrome",
+      "description": "iOS status bar and home indicator drawn on web, so the preview looks like an iPhone.",
+      "dependencies": [
+        "react-native-svg"
+      ],
+      "files": [
+        {
+          "path": "mobile/src/components/leona/device-chrome.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "root-layout",
+      "type": "registry:block",
+      "title": "Root layout",
+      "description": "Loads Poppins, keeps the splash screen up, sets the dark navigation theme and declares the stack with its modal routes.",
+      "dependencies": [
+        "@expo-google-fonts/poppins",
+        "expo-font",
+        "expo-router",
+        "expo-splash-screen",
+        "expo-status-bar"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/device-chrome.json",
+        "http://localhost:3000/r/interop.json",
+        "http://localhost:3000/r/store.json",
+        "http://localhost:3000/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "mobile/src/app/_layout.tsx",
+          "type": "registry:file",
+          "target": "app/_layout.tsx"
+        }
+      ],
+      "categories": [
+        "screens"
+      ]
+    },
+    {
+      "name": "welcome-screen",
+      "type": "registry:block",
+      "title": "Welcome screen",
+      "description": "Full-bleed hero with the Leona logo, tagline and Join us / Login buttons.",
+      "dependencies": [
+        "expo-image",
+        "expo-linear-gradient",
+        "expo-router",
+        "react-native-reanimated",
+        "react-native-worklets"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/button.json",
+        "http://localhost:3000/r/images.json",
+        "http://localhost:3000/r/insets.json",
+        "http://localhost:3000/r/text.json"
+      ],
+      "files": [
+        {
+          "path": "mobile/src/app/index.tsx",
+          "type": "registry:file",
+          "target": "app/index.tsx"
+        }
+      ],
+      "categories": [
+        "screens"
+      ]
+    },
+    {
+      "name": "login-screen",
+      "type": "registry:block",
+      "title": "Login screen",
+      "description": "Username and password login with forgot password and Google sign-in.",
+      "dependencies": [
+        "@hugeicons/core-free-icons",
+        "expo-router"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/app-header.json",
+        "http://localhost:3000/r/button.json",
+        "http://localhost:3000/r/icon.json",
+        "http://localhost:3000/r/icons.json",
+        "http://localhost:3000/r/input.json",
+        "http://localhost:3000/r/screen.json",
+        "http://localhost:3000/r/text.json"
+      ],
+      "files": [
+        {
+          "path": "mobile/src/app/login.tsx",
+          "type": "registry:file",
+          "target": "app/login.tsx"
+        }
+      ],
+      "categories": [
+        "screens"
+      ]
+    },
+    {
+      "name": "recover-password-screen",
+      "type": "registry:block",
+      "title": "Recover password screen",
+      "description": "Four-digit PIN entry for password recovery.",
+      "dependencies": [
+        "@hugeicons/core-free-icons",
+        "expo-router"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/app-header.json",
+        "http://localhost:3000/r/button.json",
+        "http://localhost:3000/r/icon.json",
+        "http://localhost:3000/r/pin-input.json",
+        "http://localhost:3000/r/screen.json",
+        "http://localhost:3000/r/text.json"
+      ],
+      "files": [
+        {
+          "path": "mobile/src/app/recover-password.tsx",
+          "type": "registry:file",
+          "target": "app/recover-password.tsx"
+        }
+      ],
+      "categories": [
+        "screens"
+      ]
+    },
+    {
+      "name": "new-password-screen",
+      "type": "registry:block",
+      "title": "New password screen",
+      "description": "Create a new password with matching validation.",
+      "dependencies": [
+        "expo-router"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/app-header.json",
+        "http://localhost:3000/r/button.json",
+        "http://localhost:3000/r/input.json",
+        "http://localhost:3000/r/screen.json",
+        "http://localhost:3000/r/text.json"
+      ],
+      "files": [
+        {
+          "path": "mobile/src/app/new-password.tsx",
+          "type": "registry:file",
+          "target": "app/new-password.tsx"
+        }
+      ],
+      "categories": [
+        "screens"
+      ]
+    },
+    {
+      "name": "sign-up-flow",
+      "type": "registry:block",
+      "title": "Sign-up flow",
+      "description": "Four steps with a shared header and progress bar: account, body info, goals and device pairing.",
+      "dependencies": [
+        "@hugeicons/core-free-icons",
+        "expo-image",
+        "expo-linear-gradient",
+        "expo-router"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/app-header.json",
+        "http://localhost:3000/r/button.json",
+        "http://localhost:3000/r/checkbox.json",
+        "http://localhost:3000/r/data.json",
+        "http://localhost:3000/r/device-row.json",
+        "http://localhost:3000/r/icon.json",
+        "http://localhost:3000/r/input.json",
+        "http://localhost:3000/r/insets.json",
+        "http://localhost:3000/r/progress.json",
+        "http://localhost:3000/r/section-label.json",
+        "http://localhost:3000/r/store.json",
+        "http://localhost:3000/r/text.json",
+        "http://localhost:3000/r/theme.json",
+        "http://localhost:3000/r/utils.json",
+        "http://localhost:3000/r/value-picker.json"
+      ],
+      "files": [
+        {
+          "path": "mobile/src/app/sign-up/_layout.tsx",
+          "type": "registry:file",
+          "target": "app/sign-up/_layout.tsx"
+        },
+        {
+          "path": "mobile/src/app/sign-up/index.tsx",
+          "type": "registry:file",
+          "target": "app/sign-up/index.tsx"
+        },
+        {
+          "path": "mobile/src/app/sign-up/info.tsx",
+          "type": "registry:file",
+          "target": "app/sign-up/info.tsx"
+        },
+        {
+          "path": "mobile/src/app/sign-up/goal.tsx",
+          "type": "registry:file",
+          "target": "app/sign-up/goal.tsx"
+        },
+        {
+          "path": "mobile/src/app/sign-up/device.tsx",
+          "type": "registry:file",
+          "target": "app/sign-up/device.tsx"
+        }
+      ],
+      "categories": [
+        "screens"
+      ]
+    },
+    {
+      "name": "tabs-layout",
+      "type": "registry:block",
+      "title": "Tabs layout",
+      "description": "Five-tab navigator using the Leona tab bar.",
+      "dependencies": [
+        "expo-router"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/tab-bar.json",
+        "http://localhost:3000/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "mobile/src/app/(tabs)/_layout.tsx",
+          "type": "registry:file",
+          "target": "app/(tabs)/_layout.tsx"
+        }
+      ],
+      "categories": [
+        "screens"
+      ]
+    },
+    {
+      "name": "home-screen",
+      "type": "registry:block",
+      "title": "Home screen",
+      "description": "Health dashboard: steps with a route map, heart rate, next workout, calories ring and oxygen levels.",
+      "dependencies": [
+        "@hugeicons/core-free-icons",
+        "expo-image",
+        "expo-router"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/charts.json",
+        "http://localhost:3000/r/data.json",
+        "http://localhost:3000/r/date-header.json",
+        "http://localhost:3000/r/fab.json",
+        "http://localhost:3000/r/images.json",
+        "http://localhost:3000/r/page-title.json",
+        "http://localhost:3000/r/screen.json",
+        "http://localhost:3000/r/tab-bar.json",
+        "http://localhost:3000/r/text.json",
+        "http://localhost:3000/r/utils.json",
+        "http://localhost:3000/r/tabs-layout.json"
+      ],
+      "files": [
+        {
+          "path": "mobile/src/app/(tabs)/home.tsx",
+          "type": "registry:file",
+          "target": "app/(tabs)/home.tsx"
+        }
+      ],
+      "categories": [
+        "screens"
+      ]
+    },
+    {
+      "name": "schedule-screen",
+      "type": "registry:block",
+      "title": "Schedule screen",
+      "description": "Day timeline with coloured workout blocks and a live current-time line.",
+      "dependencies": [
+        "expo-router"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/data.json",
+        "http://localhost:3000/r/date-header.json",
+        "http://localhost:3000/r/day-tabs.json",
+        "http://localhost:3000/r/fab.json",
+        "http://localhost:3000/r/insets.json",
+        "http://localhost:3000/r/page-title.json",
+        "http://localhost:3000/r/screen.json",
+        "http://localhost:3000/r/tab-bar.json",
+        "http://localhost:3000/r/text.json",
+        "http://localhost:3000/r/utils.json",
+        "http://localhost:3000/r/tabs-layout.json"
+      ],
+      "files": [
+        {
+          "path": "mobile/src/app/(tabs)/schedule.tsx",
+          "type": "registry:file",
+          "target": "app/(tabs)/schedule.tsx"
+        }
+      ],
+      "categories": [
+        "screens"
+      ]
+    },
+    {
+      "name": "nutrition-screen",
+      "type": "registry:block",
+      "title": "Nutrition screen",
+      "description": "Meals grouped by breakfast, lunch and snack, with an eaten toggle per meal.",
+      "dependencies": [
+        "@hugeicons/core-free-icons",
+        "expo-router"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/data.json",
+        "http://localhost:3000/r/date-header.json",
+        "http://localhost:3000/r/day-tabs.json",
+        "http://localhost:3000/r/fab.json",
+        "http://localhost:3000/r/icon.json",
+        "http://localhost:3000/r/media-row.json",
+        "http://localhost:3000/r/page-title.json",
+        "http://localhost:3000/r/screen.json",
+        "http://localhost:3000/r/section-label.json",
+        "http://localhost:3000/r/store.json",
+        "http://localhost:3000/r/tab-bar.json",
+        "http://localhost:3000/r/tabs-layout.json"
+      ],
+      "files": [
+        {
+          "path": "mobile/src/app/(tabs)/nutrition.tsx",
+          "type": "registry:file",
+          "target": "app/(tabs)/nutrition.tsx"
+        }
+      ],
+      "categories": [
+        "screens"
+      ]
+    },
+    {
+      "name": "exercises-screen",
+      "type": "registry:block",
+      "title": "Exercises screen",
+      "description": "Searchable grid of workout categories.",
+      "dependencies": [
+        "@hugeicons/core-free-icons",
+        "expo-image",
+        "expo-router"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/data.json",
+        "http://localhost:3000/r/date-header.json",
+        "http://localhost:3000/r/fab.json",
+        "http://localhost:3000/r/icon.json",
+        "http://localhost:3000/r/input.json",
+        "http://localhost:3000/r/page-title.json",
+        "http://localhost:3000/r/screen.json",
+        "http://localhost:3000/r/tab-bar.json",
+        "http://localhost:3000/r/text.json",
+        "http://localhost:3000/r/tabs-layout.json"
+      ],
+      "files": [
+        {
+          "path": "mobile/src/app/(tabs)/exercises.tsx",
+          "type": "registry:file",
+          "target": "app/(tabs)/exercises.tsx"
+        }
+      ],
+      "categories": [
+        "screens"
+      ]
+    },
+    {
+      "name": "profile-screen",
+      "type": "registry:block",
+      "title": "Profile screen",
+      "description": "Avatar, achievement badge and a settings menu.",
+      "dependencies": [
+        "@hugeicons/core-free-icons",
+        "expo-image",
+        "expo-router"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/badge.json",
+        "http://localhost:3000/r/button.json",
+        "http://localhost:3000/r/data.json",
+        "http://localhost:3000/r/date-header.json",
+        "http://localhost:3000/r/icon.json",
+        "http://localhost:3000/r/screen.json",
+        "http://localhost:3000/r/tab-bar.json",
+        "http://localhost:3000/r/text.json",
+        "http://localhost:3000/r/utils.json",
+        "http://localhost:3000/r/tabs-layout.json"
+      ],
+      "files": [
+        {
+          "path": "mobile/src/app/(tabs)/profile.tsx",
+          "type": "registry:file",
+          "target": "app/(tabs)/profile.tsx"
+        }
+      ],
+      "categories": [
+        "screens"
+      ]
+    },
+    {
+      "name": "notifications-screen",
+      "type": "registry:block",
+      "title": "Notifications screen",
+      "description": "Timeline of workout, meal, goal and reminder notifications with actions.",
+      "dependencies": [
+        "@hugeicons/core-free-icons",
+        "expo-router",
+        "react-native-reanimated",
+        "react-native-worklets"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/app-header.json",
+        "http://localhost:3000/r/badge.json",
+        "http://localhost:3000/r/button.json",
+        "http://localhost:3000/r/data.json",
+        "http://localhost:3000/r/icon.json",
+        "http://localhost:3000/r/icons.json",
+        "http://localhost:3000/r/media-row.json",
+        "http://localhost:3000/r/page-title.json",
+        "http://localhost:3000/r/screen.json",
+        "http://localhost:3000/r/store.json",
+        "http://localhost:3000/r/text.json",
+        "http://localhost:3000/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "mobile/src/app/notifications.tsx",
+          "type": "registry:file",
+          "target": "app/notifications.tsx"
+        }
+      ],
+      "categories": [
+        "screens"
+      ]
+    },
+    {
+      "name": "goals-screen",
+      "type": "registry:block",
+      "title": "Goals screen",
+      "description": "Pending and done goals with toggles and inline add.",
+      "dependencies": [
+        "@hugeicons/core-free-icons",
+        "expo-haptics",
+        "react-native-reanimated",
+        "react-native-worklets"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/app-header.json",
+        "http://localhost:3000/r/data.json",
+        "http://localhost:3000/r/fab.json",
+        "http://localhost:3000/r/icon.json",
+        "http://localhost:3000/r/page-title.json",
+        "http://localhost:3000/r/screen.json",
+        "http://localhost:3000/r/section-label.json",
+        "http://localhost:3000/r/store.json",
+        "http://localhost:3000/r/text.json",
+        "http://localhost:3000/r/theme.json",
+        "http://localhost:3000/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "mobile/src/app/goals.tsx",
+          "type": "registry:file",
+          "target": "app/goals.tsx"
+        }
+      ],
+      "categories": [
+        "screens"
+      ]
+    },
+    {
+      "name": "devices-screen",
+      "type": "registry:block",
+      "title": "Devices screen",
+      "description": "Paired devices with pairing mode and an action sheet per device.",
+      "registryDependencies": [
+        "http://localhost:3000/r/app-header.json",
+        "http://localhost:3000/r/data.json",
+        "http://localhost:3000/r/device-row.json",
+        "http://localhost:3000/r/fab.json",
+        "http://localhost:3000/r/page-title.json",
+        "http://localhost:3000/r/screen.json",
+        "http://localhost:3000/r/store.json"
+      ],
+      "files": [
+        {
+          "path": "mobile/src/app/devices.tsx",
+          "type": "registry:file",
+          "target": "app/devices.tsx"
+        }
+      ],
+      "categories": [
+        "screens"
+      ]
+    },
+    {
+      "name": "add-workout-screen",
+      "type": "registry:block",
+      "title": "Add workout screen",
+      "description": "Pick an exercise, a program, sets and reps.",
+      "dependencies": [
+        "@hugeicons/core-free-icons",
+        "expo-router"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/app-header.json",
+        "http://localhost:3000/r/button.json",
+        "http://localhost:3000/r/data.json",
+        "http://localhost:3000/r/icon.json",
+        "http://localhost:3000/r/icons.json",
+        "http://localhost:3000/r/input.json",
+        "http://localhost:3000/r/media-row.json",
+        "http://localhost:3000/r/screen.json",
+        "http://localhost:3000/r/section-label.json",
+        "http://localhost:3000/r/text.json",
+        "http://localhost:3000/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "mobile/src/app/add-workout.tsx",
+          "type": "registry:file",
+          "target": "app/add-workout.tsx"
+        }
+      ],
+      "categories": [
+        "screens"
+      ]
+    },
+    {
+      "name": "program-screen",
+      "type": "registry:block",
+      "title": "Program screen",
+      "description": "Workout program with a photo header, exercises and rest breaks.",
+      "dependencies": [
+        "@hugeicons/core-free-icons",
+        "expo-image",
+        "expo-linear-gradient",
+        "expo-router"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/app-header.json",
+        "http://localhost:3000/r/badge.json",
+        "http://localhost:3000/r/data.json",
+        "http://localhost:3000/r/fab.json",
+        "http://localhost:3000/r/icon.json",
+        "http://localhost:3000/r/icons.json",
+        "http://localhost:3000/r/images.json",
+        "http://localhost:3000/r/media-row.json",
+        "http://localhost:3000/r/screen.json",
+        "http://localhost:3000/r/text.json",
+        "http://localhost:3000/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "mobile/src/app/program/[id].tsx",
+          "type": "registry:file",
+          "target": "app/program/[id].tsx"
+        }
+      ],
+      "categories": [
+        "screens"
+      ]
+    },
+    {
+      "name": "meal-modal",
+      "type": "registry:block",
+      "title": "Meal modal",
+      "description": "Meal details with a photo carousel, nutrients grid and add to meals.",
+      "dependencies": [
+        "@hugeicons/core-free-icons",
+        "expo-image",
+        "expo-router"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/badge.json",
+        "http://localhost:3000/r/button.json",
+        "http://localhost:3000/r/data.json",
+        "http://localhost:3000/r/icon.json",
+        "http://localhost:3000/r/modal-card.json",
+        "http://localhost:3000/r/section-label.json",
+        "http://localhost:3000/r/store.json",
+        "http://localhost:3000/r/text.json",
+        "http://localhost:3000/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "mobile/src/app/meal/[id].tsx",
+          "type": "registry:file",
+          "target": "app/meal/[id].tsx"
+        }
+      ],
+      "categories": [
+        "screens"
+      ]
+    },
+    {
+      "name": "calories-modal",
+      "type": "registry:block",
+      "title": "Calories modal",
+      "description": "Animated wave gauge with calories eaten, remaining and hours left.",
+      "dependencies": [
+        "@hugeicons/core-free-icons"
+      ],
+      "registryDependencies": [
+        "http://localhost:3000/r/badge.json",
+        "http://localhost:3000/r/data.json",
+        "http://localhost:3000/r/icon.json",
+        "http://localhost:3000/r/modal-card.json",
+        "http://localhost:3000/r/text.json",
+        "http://localhost:3000/r/wave-gauge.json"
+      ],
+      "files": [
+        {
+          "path": "mobile/src/app/calories.tsx",
+          "type": "registry:file",
+          "target": "app/calories.tsx"
+        }
+      ],
+      "categories": [
+        "screens"
+      ]
+    },
+    {
+      "name": "leona-fitness-template",
+      "type": "registry:block",
+      "title": "Leona fitness template",
+      "description": "The full Leona fitness and health iOS app: 20 screens covering onboarding, sign-up, health dashboard, schedule, nutrition, exercises, programs, goals, devices and notifications.",
+      "registryDependencies": [
+        "http://localhost:3000/r/leona-config.json",
+        "http://localhost:3000/r/root-layout.json",
+        "http://localhost:3000/r/welcome-screen.json",
+        "http://localhost:3000/r/login-screen.json",
+        "http://localhost:3000/r/recover-password-screen.json",
+        "http://localhost:3000/r/new-password-screen.json",
+        "http://localhost:3000/r/sign-up-flow.json",
+        "http://localhost:3000/r/tabs-layout.json",
+        "http://localhost:3000/r/home-screen.json",
+        "http://localhost:3000/r/schedule-screen.json",
+        "http://localhost:3000/r/nutrition-screen.json",
+        "http://localhost:3000/r/exercises-screen.json",
+        "http://localhost:3000/r/profile-screen.json",
+        "http://localhost:3000/r/notifications-screen.json",
+        "http://localhost:3000/r/goals-screen.json",
+        "http://localhost:3000/r/devices-screen.json",
+        "http://localhost:3000/r/add-workout-screen.json",
+        "http://localhost:3000/r/program-screen.json",
+        "http://localhost:3000/r/meal-modal.json",
+        "http://localhost:3000/r/calories-modal.json"
+      ],
+      "categories": [
+        "templates"
+      ],
+      "docs": "Set \"userInterfaceStyle\": \"dark\" in app.json. Images load from the registry host; copy them into assets/images for offline builds. Run `npx expo install --fix` if Expo reports version mismatches."
+    }
+  ]
+}

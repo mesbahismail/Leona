@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "device-row",
+  "title": "Device row",
+  "description": "Paired device row with a connect pill or a more-options button.",
+  "dependencies": [
+    "@hugeicons/core-free-icons"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/button.json",
+    "http://localhost:3000/r/data.json",
+    "http://localhost:3000/r/icon.json",
+    "http://localhost:3000/r/icons.json",
+    "http://localhost:3000/r/text.json",
+    "http://localhost:3000/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "mobile/src/components/leona/device-row.tsx",
+      "content": "import Airpod03Icon from '@hugeicons/core-free-icons/Airpod03Icon';\nimport IpodIcon from '@hugeicons/core-free-icons/IpodIcon';\nimport SmartWatch01Icon from '@hugeicons/core-free-icons/SmartWatch01Icon';\nimport * as React from 'react';\nimport { Pressable, View } from 'react-native';\n\nimport { MoreDotsIcon } from '@/components/leona/icons';\nimport { Button } from '@/components/ui/button';\nimport { Icon } from '@/components/ui/icon';\nimport { Text } from '@/components/ui/text';\nimport type { DeviceKind } from '@/lib/data';\nimport { cn } from '@/lib/utils';\n\nconst KIND_ICON = { watch: SmartWatch01Icon, earpods: Airpod03Icon, ipod: IpodIcon } as const;\n\ntype DeviceRowProps = {\n  device: { name: string; kind: DeviceKind; status: string };\n  last?: boolean;\n  /** Connect / Connected pill. Without it the row shows a \"more\" button. */\n  action?: { connected: boolean; onPress: () => void };\n  onMore?: () => void;\n  size?: 'default' | 'lg';\n};\n\nexport function DeviceRow({ device, last, action, onMore, size = 'default' }: DeviceRowProps) {\n  const lg = size === 'lg';\n  return (\n    <View className={cn('flex-row items-center', lg ? 'h-[88px]' : 'h-[88px]')}>\n      <View\n        className={cn(\n          'items-center justify-center rounded-full bg-secondary',\n          lg ? 'h-14 w-14' : 'h-12 w-12'\n        )}>\n        <Icon as={KIND_ICON[device.kind]} size={lg ? 24 : 22} className={lg ? 'text-foreground' : 'text-subtle'} />\n      </View>\n      <View\n        className={cn(\n          'h-full flex-1 flex-row items-center border-b border-border',\n          lg ? 'ml-[15px]' : 'ml-[14px]',\n          last && 'border-b-0'\n        )}>\n        <View className=\"flex-1 gap-0.5\">\n          <Text className=\"text-[16px] leading-6\">{device.name}</Text>\n          <Text className=\"text-[14px] leading-5 text-muted-foreground\">{device.status}</Text>\n        </View>\n        {action ? (\n          <Button\n            size=\"sm\"\n            variant={action.connected ? 'default' : 'secondary'}\n            onPress={action.onPress}\n            className={cn('h-9 px-0', action.connected ? 'w-[100px]' : 'w-[84px] bg-[#363639]')}>\n            <Text className=\"font-normal text-xs tracking-[0.8px]\">\n              {action.connected ? 'Connected' : 'Connect'}\n            </Text>\n          </Button>\n        ) : (\n          <Pressable accessibilityLabel={`More options for ${device.name}`} hitSlop={10} onPress={onMore}>\n            <Icon as={MoreDotsIcon} size={24} className=\"text-subtle\" />\n          </Pressable>\n        )}\n      </View>\n    </View>\n  );\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:component"
+}

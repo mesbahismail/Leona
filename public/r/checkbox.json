@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "checkbox",
+  "title": "Checkbox",
+  "description": "Rounded checkbox with a yellow checked state.",
+  "dependencies": [
+    "@hugeicons/core-free-icons"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/icon.json",
+    "http://localhost:3000/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "mobile/src/components/ui/checkbox.tsx",
+      "content": "import Tick02Icon from '@hugeicons/core-free-icons/Tick02Icon';\nimport * as React from 'react';\nimport { Pressable } from 'react-native';\n\nimport { Icon } from '@/components/ui/icon';\nimport { cn } from '@/lib/utils';\n\ntype CheckboxProps = Omit<React.ComponentProps<typeof Pressable>, 'onPress'> & {\n  checked: boolean;\n  onCheckedChange: (checked: boolean) => void;\n};\n\nfunction Checkbox({ checked, onCheckedChange, className, ...props }: CheckboxProps) {\n  return (\n    <Pressable\n      role=\"checkbox\"\n      aria-checked={checked}\n      hitSlop={8}\n      onPress={() => onCheckedChange(!checked)}\n      className={cn(\n        'h-4 w-4 items-center justify-center rounded-[4px] border border-subtle',\n        checked && 'border-primary bg-primary',\n        className\n      )}\n      {...props}>\n      {checked && <Icon as={Tick02Icon} size={12} strokeWidth={2.5} className=\"text-primary-foreground\" />}\n    </Pressable>\n  );\n}\n\nexport { Checkbox };\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

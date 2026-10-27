@@ -1,0 +1,131 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "leona-theme",
+  "title": "Leona theme",
+  "description": "Dark charcoal and amber palette, Poppins font families and 16px radius, as shadcn CSS variables. Dark only.",
+  "tailwind": {
+    "config": {
+      "theme": {
+        "extend": {
+          "colors": {
+            "border": "hsl(var(--border))",
+            "input": "hsl(var(--input))",
+            "ring": "hsl(var(--ring))",
+            "background": "hsl(var(--background))",
+            "foreground": "hsl(var(--foreground))",
+            "primary": {
+              "DEFAULT": "hsl(var(--primary))",
+              "foreground": "hsl(var(--primary-foreground))"
+            },
+            "secondary": {
+              "DEFAULT": "hsl(var(--secondary))",
+              "foreground": "hsl(var(--secondary-foreground))"
+            },
+            "destructive": {
+              "DEFAULT": "hsl(var(--destructive))",
+              "foreground": "hsl(var(--destructive-foreground))"
+            },
+            "muted": {
+              "DEFAULT": "hsl(var(--muted))",
+              "foreground": "hsl(var(--muted-foreground))"
+            },
+            "accent": {
+              "DEFAULT": "hsl(var(--accent))",
+              "foreground": "hsl(var(--accent-foreground))"
+            },
+            "popover": {
+              "DEFAULT": "hsl(var(--popover))",
+              "foreground": "hsl(var(--popover-foreground))"
+            },
+            "card": {
+              "DEFAULT": "hsl(var(--card))",
+              "foreground": "hsl(var(--card-foreground))"
+            },
+            "subtle": "hsl(var(--subtle))",
+            "placeholder": "hsl(var(--placeholder))",
+            "success": "hsl(var(--success))",
+            "info": "hsl(var(--info))"
+          },
+          "fontFamily": {
+            "light": [
+              "Poppins_300Light"
+            ],
+            "normal": [
+              "Poppins_400Regular"
+            ],
+            "medium": [
+              "Poppins_500Medium"
+            ],
+            "semibold": [
+              "Poppins_600SemiBold"
+            ],
+            "bold": [
+              "Poppins_700Bold"
+            ]
+          },
+          "borderRadius": {
+            "lg": "var(--radius)",
+            "md": "calc(var(--radius) - 4px)",
+            "sm": "calc(var(--radius) - 8px)"
+          }
+        }
+      }
+    }
+  },
+  "cssVars": {
+    "light": {
+      "background": "210 10.5% 7.5%",
+      "foreground": "0 0% 100%",
+      "card": "220 10.3% 17.1%",
+      "card-foreground": "0 0% 100%",
+      "popover": "210 8.9% 22%",
+      "popover-foreground": "0 0% 100%",
+      "primary": "38 98.1% 58%",
+      "primary-foreground": "0 0% 8.6%",
+      "secondary": "207 9.9% 21.8%",
+      "secondary-foreground": "0 0% 100%",
+      "muted": "210 3.3% 23.5%",
+      "muted-foreground": "216 4.3% 54.9%",
+      "accent": "214 8.6% 36.5%",
+      "accent-foreground": "0 0% 100%",
+      "destructive": "349 93% 60.6%",
+      "destructive-foreground": "0 0% 100%",
+      "border": "206 6.3% 21.8%",
+      "input": "216 3.3% 30%",
+      "ring": "38 98.1% 58%",
+      "subtle": "204 5.2% 62.4%",
+      "placeholder": "200 2% 70%",
+      "success": "149 83.3% 44.7%",
+      "info": "208 90.7% 53.5%",
+      "radius": "16px"
+    },
+    "dark": {
+      "background": "210 10.5% 7.5%",
+      "foreground": "0 0% 100%",
+      "card": "220 10.3% 17.1%",
+      "card-foreground": "0 0% 100%",
+      "popover": "210 8.9% 22%",
+      "popover-foreground": "0 0% 100%",
+      "primary": "38 98.1% 58%",
+      "primary-foreground": "0 0% 8.6%",
+      "secondary": "207 9.9% 21.8%",
+      "secondary-foreground": "0 0% 100%",
+      "muted": "210 3.3% 23.5%",
+      "muted-foreground": "216 4.3% 54.9%",
+      "accent": "214 8.6% 36.5%",
+      "accent-foreground": "0 0% 100%",
+      "destructive": "349 93% 60.6%",
+      "destructive-foreground": "0 0% 100%",
+      "border": "206 6.3% 21.8%",
+      "input": "216 3.3% 30%",
+      "ring": "38 98.1% 58%",
+      "subtle": "204 5.2% 62.4%",
+      "placeholder": "200 2% 70%",
+      "success": "149 83.3% 44.7%",
+      "info": "208 90.7% 53.5%",
+      "radius": "16px"
+    }
+  },
+  "docs": "Leona maps font weights to Poppins families, so set corePlugins: { fontWeight: false } and darkMode: \"class\" in tailwind.config.js.",
+  "type": "registry:theme"
+}

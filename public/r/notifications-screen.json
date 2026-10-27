@@ -1,0 +1,38 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "notifications-screen",
+  "title": "Notifications screen",
+  "description": "Timeline of workout, meal, goal and reminder notifications with actions.",
+  "dependencies": [
+    "@hugeicons/core-free-icons",
+    "expo-router",
+    "react-native-reanimated",
+    "react-native-worklets"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/app-header.json",
+    "http://localhost:3000/r/badge.json",
+    "http://localhost:3000/r/button.json",
+    "http://localhost:3000/r/data.json",
+    "http://localhost:3000/r/icon.json",
+    "http://localhost:3000/r/icons.json",
+    "http://localhost:3000/r/media-row.json",
+    "http://localhost:3000/r/page-title.json",
+    "http://localhost:3000/r/screen.json",
+    "http://localhost:3000/r/store.json",
+    "http://localhost:3000/r/text.json",
+    "http://localhost:3000/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "mobile/src/app/notifications.tsx",
+      "content": "import Apple01Icon from '@hugeicons/core-free-icons/Apple01Icon';\nimport Clock01Icon from '@hugeicons/core-free-icons/Clock01Icon';\nimport FireIcon from '@hugeicons/core-free-icons/FireIcon';\nimport StarAward02Icon from '@hugeicons/core-free-icons/StarAward02Icon';\nimport Tick02Icon from '@hugeicons/core-free-icons/Tick02Icon';\nimport WeightScaleIcon from '@hugeicons/core-free-icons/WeightScaleIcon';\nimport { router } from 'expo-router';\nimport * as React from 'react';\nimport { View } from 'react-native';\nimport Animated, { FadeOut, LinearTransition } from 'react-native-reanimated';\n\nimport { AppHeader } from '@/components/leona/app-header';\nimport { ExercisesTabIcon } from '@/components/leona/icons';\nimport { MediaRow, Meta } from '@/components/leona/media-row';\nimport { PageTitle } from '@/components/leona/page-title';\nimport { Screen } from '@/components/leona/screen';\nimport { Badge } from '@/components/ui/badge';\nimport { Button } from '@/components/ui/button';\nimport { Icon, type IconSvgElement } from '@/components/ui/icon';\nimport { Text } from '@/components/ui/text';\nimport { meals, programs, type Notification } from '@/lib/data';\nimport { useLeona } from '@/lib/store';\nimport { cn } from '@/lib/utils';\n\nconst KIND_ICON: Record<Notification['kind'], IconSvgElement> = {\n  workout: ExercisesTabIcon,\n  meal: Apple01Icon,\n  goal: StarAward02Icon,\n  reminder: Clock01Icon,\n};\n\nfunction Attachment({ item, onDismiss }: { item: Notification; onDismiss: () => void }) {\n  if (item.kind === 'workout') {\n    const program = programs.find((p) => p.id === item.program)!;\n    return (\n      <MediaRow image={program.image} title={program.name} onPress={() => router.push(`/program/${program.id}`)}>\n        <Meta icon={ExercisesTabIcon} tone=\"primary\">{`${program.sets} Sets`}</Meta>\n        <Meta icon={Clock01Icon}>{`${program.minutes} Min`}</Meta>\n      </MediaRow>\n    );\n  }\n  if (item.kind === 'meal') {\n    const meal = meals[item.meal];\n    return (\n      <MediaRow image={meal.image} title={meal.name} onPress={() => router.push(`/meal/${meal.id}`)}>\n        <Meta icon={FireIcon} tone=\"primary\">{`${meal.kcal} Kcal`}</Meta>\n        <Meta icon={WeightScaleIcon}>{`${meal.grams} G`}</Meta>\n      </MediaRow>\n    );\n  }\n  if (item.kind === 'goal') {\n    return (\n      <View className=\"h-12 flex-row items-center gap-3 rounded-2xl bg-card px-3\">\n        <View className=\"h-6 w-6 items-center justify-center rounded-full bg-primary\">\n          <Icon as={Tick02Icon} size={14} strokeWidth={2} className=\"text-primary-foreground\" />\n        </View>\n        <Text className=\"text-[15px]\">{item.goal}</Text>\n      </View>\n    );\n  }\n  return (\n    <View className=\"flex-row gap-3\">\n      <Button size=\"sm\" className=\"flex-1\" onPress={() => router.push('/schedule')}>\n        <Text>Edit</Text>\n      </Button>\n      <Button size=\"sm\" variant=\"secondary\" className=\"flex-1\" onPress={onDismiss}>\n        <Text>Ignore</Text>\n      </Button>\n    </View>\n  );\n}\n\nexport default function NotificationsScreen() {\n  const { notifications, dismissNotification, clearNotifications } = useLeona();\n\n  return (\n    <Screen scroll>\n      <AppHeader title=\"Notifications\" action={{ label: 'Clear', onPress: clearNotifications }} />\n      <PageTitle\n        title=\"Notifications\"\n        className=\"mt-[26px]\"\n        accessory={\n          <Badge variant=\"accent\" size=\"dot\" className=\"mt-1 rounded-full\">\n            <Text className=\"font-medium text-[18px] leading-6\">{notifications.length}</Text>\n          </Badge>\n        }\n      />\n\n      {notifications.length === 0 ? (\n        <View className=\"mt-24 items-center gap-2 px-10\">\n          <Text className=\"text-[17px]\">You're all caught up</Text>\n          <Text className=\"text-center text-subtle\">New reminders for workouts, meals and goals show up here.</Text>\n        </View>\n      ) : (\n        <View className=\"mt-[25px] px-4\">\n          {notifications.map((item, i) => {\n            const last = i === notifications.length - 1;\n            return (\n              <Animated.View\n                key={item.id}\n                exiting={FadeOut.duration(180)}\n                layout={LinearTransition.duration(220)}\n                className=\"flex-row\">\n                <View className=\"w-12 items-center\">\n                  <View className=\"h-12 w-12 items-center justify-center rounded-full bg-secondary\">\n                    <Icon as={KIND_ICON[item.kind]} size={24} className=\"text-primary\" />\n                  </View>\n                  {!last && <View className=\"my-2 w-[3px] flex-1 rounded-full bg-secondary\" />}\n                </View>\n                <View className={cn('ml-[17px] flex-1 pt-[3px]', last ? 'pb-4' : 'pb-[26px]')}>\n                  <Text className=\"text-[16px] leading-6\">{item.title}</Text>\n                  <Text className=\"mt-[3px] text-[13px] leading-5 text-subtle\">{item.time}</Text>\n                  <View className=\"mt-4\">\n                    <Attachment item={item} onDismiss={() => dismissNotification(item.id)} />\n                  </View>\n                </View>\n              </Animated.View>\n            );\n          })}\n        </View>\n      )}\n    </Screen>\n  );\n}\n",
+      "type": "registry:file",
+      "target": "app/notifications.tsx"
+    }
+  ],
+  "categories": [
+    "screens"
+  ],
+  "type": "registry:block"
+}

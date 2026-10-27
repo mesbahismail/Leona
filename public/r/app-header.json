@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "app-header",
+  "title": "App header",
+  "description": "Back chevron, centred uppercase title and an optional right-hand text action.",
+  "dependencies": [
+    "@hugeicons/core-free-icons",
+    "expo-router"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/icon.json",
+    "http://localhost:3000/r/text.json",
+    "http://localhost:3000/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "mobile/src/components/leona/app-header.tsx",
+      "content": "import ArrowLeft01Icon from '@hugeicons/core-free-icons/ArrowLeft01Icon';\nimport { router } from 'expo-router';\nimport * as React from 'react';\nimport { Pressable, View } from 'react-native';\n\nimport { Icon } from '@/components/ui/icon';\nimport { Text } from '@/components/ui/text';\nimport { cn } from '@/lib/utils';\n\ntype AppHeaderProps = {\n  title: string;\n  /** Text action on the right, e.g. SKIP or CLEAR. */\n  action?: { label: string; onPress: () => void };\n  onBack?: () => void;\n  className?: string;\n};\n\n/** Centered uppercase title with a back chevron, as on every pushed screen. */\nexport function AppHeader({ title, action, onBack, className }: AppHeaderProps) {\n  return (\n    <View className={cn('h-10 flex-row items-center justify-center px-4', className)}>\n      <Pressable\n        accessibilityLabel=\"Back\"\n        hitSlop={12}\n        onPress={onBack ?? (() => (router.canGoBack() ? router.back() : router.replace('/')))}\n        className=\"absolute left-3.5 h-10 w-10 items-start justify-center active:opacity-60\">\n        <Icon as={ArrowLeft01Icon} size={26} strokeWidth={1.8} />\n      </Pressable>\n      <Text variant=\"overline\">{title}</Text>\n      {action && (\n        <Pressable\n          hitSlop={12}\n          onPress={action.onPress}\n          className=\"absolute right-5 h-10 justify-center active:opacity-60\">\n          <Text className=\"text-base uppercase tracking-[1px] text-muted-foreground\">\n            {action.label}\n          </Text>\n        </Pressable>\n      )}\n    </View>\n  );\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:component"
+}

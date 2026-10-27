@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "progress",
+  "title": "Progress",
+  "description": "Animated progress bar used by the sign-up steps.",
+  "dependencies": [
+    "react-native-reanimated",
+    "react-native-worklets"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "mobile/src/components/ui/progress.tsx",
+      "content": "import * as React from 'react';\nimport { View } from 'react-native';\nimport Animated, { useAnimatedStyle, withTiming } from 'react-native-reanimated';\n\nimport { cn } from '@/lib/utils';\n\ntype ProgressProps = React.ComponentProps<typeof View> & {\n  /** 0–100 */\n  value: number;\n  indicatorClassName?: string;\n};\n\nfunction Progress({ value, className, indicatorClassName, ...props }: ProgressProps) {\n  const style = useAnimatedStyle(() => ({\n    width: withTiming(`${Math.min(100, Math.max(0, value))}%`, { duration: 400 }),\n  }));\n  return (\n    <View\n      role=\"progressbar\"\n      aria-valuenow={value}\n      className={cn('h-1 w-full overflow-hidden bg-secondary', className)}\n      {...props}>\n      <Animated.View style={style} className={cn('h-full bg-primary', indicatorClassName)} />\n    </View>\n  );\n}\n\nexport { Progress };\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

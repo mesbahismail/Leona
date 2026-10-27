@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon",
+  "title": "Icon",
+  "description": "Hugeicons wrapper that takes its colour from a text-* class on iOS, Android and web.",
+  "dependencies": [
+    "@hugeicons/react-native",
+    "react-native-svg"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/theme.json",
+    "http://localhost:3000/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "mobile/src/components/ui/icon.tsx",
+      "content": "import { HugeiconsIcon, type HugeiconsProps, type IconSvgElement } from '@hugeicons/react-native';\n\nimport { THEME } from '@/lib/theme';\nimport { cn } from '@/lib/utils';\n\ntype IconProps = Omit<HugeiconsProps, 'icon'> & {\n  /** A Hugeicons icon object, or a custom one from `components/leona/icons`. */\n  as: IconSvgElement;\n};\n\n// `text-muted-foreground` → THEME.mutedForeground, and so on for every token.\nconst TOKEN_COLORS: Record<string, string> = Object.fromEntries(\n  Object.entries(THEME).map(([key, value]) => [key.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`), value])\n);\nTOKEN_COLORS.white = '#ffffff';\nTOKEN_COLORS.black = '#000000';\n\n/**\n * Reads the colour of the last `text-*` class. NativeWind can map a class to the\n * `color` prop on native, but not on web, so the wrapper resolves it itself.\n */\nfunction colorFromClassName(className: string) {\n  const classes = className.split(/\\s+/);\n  for (let i = classes.length - 1; i >= 0; i--) {\n    const match = /^text-(?:\\[(#[0-9a-fA-F]{3,8})\\]|([a-z-]+))$/.exec(classes[i]);\n    const color = match && (match[1] ?? TOKEN_COLORS[match[2]]);\n    if (color) return color;\n  }\n  return THEME.foreground;\n}\n\n/**\n * Hugeicons wrapper. Colour comes from a `text-*` class, size from the `size` prop.\n * Leave `strokeWidth` unset to keep each glyph's own widths (custom icons rely on this).\n */\nfunction Icon({ as, className, color, size = 20, strokeWidth, ...props }: IconProps) {\n  const classes = cn('text-foreground', className);\n  return (\n    <HugeiconsIcon\n      icon={as}\n      size={size}\n      strokeWidth={strokeWidth}\n      color={color ?? colorFromClassName(classes)}\n      className={classes}\n      {...props}\n    />\n  );\n}\n\nexport { Icon };\nexport type { IconProps, IconSvgElement };\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

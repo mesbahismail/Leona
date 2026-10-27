@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "wave-gauge",
+  "title": "Wave gauge",
+  "description": "Animated liquid-fill circle for calorie progress.",
+  "dependencies": [
+    "react-native-reanimated",
+    "react-native-svg",
+    "react-native-worklets"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "mobile/src/components/leona/wave-gauge.tsx",
+      "content": "import * as React from 'react';\nimport { View } from 'react-native';\nimport Animated, {\n  Easing,\n  useAnimatedStyle,\n  useSharedValue,\n  withRepeat,\n  withTiming,\n} from 'react-native-reanimated';\nimport Svg, { Path } from 'react-native-svg';\n\nimport { THEME } from '@/lib/theme';\n\nfunction wavePath(width: number, height: number, level: number, amp: number, period: number, phase = 0) {\n  let d = `M0,${height} L0,${level}`;\n  for (let x = 0; x <= width; x += 4) {\n    const y = level - amp * Math.cos(((x + phase) / period) * Math.PI * 2);\n    d += ` L${x},${y.toFixed(2)}`;\n  }\n  return `${d} L${width},${height} Z`;\n}\n\n/** Circular liquid gauge with two drifting waves (calorie intake). */\nexport function WaveGauge({ value, size = 200 }: { value: number; size?: number }) {\n  const period = size * 0.53;\n  const level = size * (1 - Math.min(1, Math.max(0, value)));\n  const amp = size * 0.04;\n  const width = size + period * 2;\n  const front = wavePath(width, size, level, amp, period);\n  const back = wavePath(width, size, level - amp * 0.4, amp, period, period / 2);\n\n  const t = useSharedValue(0);\n  React.useEffect(() => {\n    t.value = withRepeat(withTiming(1, { duration: 3200, easing: Easing.linear }), -1, false);\n  }, [t]);\n  const frontStyle = useAnimatedStyle(() => ({ transform: [{ translateX: -t.value * period }] }));\n  const backStyle = useAnimatedStyle(() => ({ transform: [{ translateX: -period + t.value * period }] }));\n\n  return (\n    <View\n      style={{ width: size, height: size, borderRadius: size / 2, backgroundColor: THEME.card }}\n      className=\"overflow-hidden\">\n      <Animated.View style={[{ position: 'absolute', left: 0, top: 0 }, backStyle]}>\n        <Svg width={width} height={size}>\n          <Path d={back} fill=\"#b37e1f\" />\n        </Svg>\n      </Animated.View>\n      <Animated.View style={[{ position: 'absolute', left: 0, top: 0 }, frontStyle]}>\n        <Svg width={width} height={size}>\n          <Path d={front} fill={THEME.primary} />\n        </Svg>\n      </Animated.View>\n    </View>\n  );\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:component"
+}

@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "devices-screen",
+  "title": "Devices screen",
+  "description": "Paired devices with pairing mode and an action sheet per device.",
+  "registryDependencies": [
+    "http://localhost:3000/r/app-header.json",
+    "http://localhost:3000/r/data.json",
+    "http://localhost:3000/r/device-row.json",
+    "http://localhost:3000/r/fab.json",
+    "http://localhost:3000/r/page-title.json",
+    "http://localhost:3000/r/screen.json",
+    "http://localhost:3000/r/store.json"
+  ],
+  "files": [
+    {
+      "path": "mobile/src/app/devices.tsx",
+      "content": "import * as React from 'react';\nimport { ActionSheetIOS, Alert, Platform, View } from 'react-native';\n\nimport { AppHeader } from '@/components/leona/app-header';\nimport { DeviceRow } from '@/components/leona/device-row';\nimport { Fab } from '@/components/leona/fab';\nimport { PageTitle } from '@/components/leona/page-title';\nimport { Screen } from '@/components/leona/screen';\nimport { devices } from '@/lib/data';\nimport { useLeona } from '@/lib/store';\n\nexport default function DevicesScreen() {\n  const { connected, toggleDevice } = useLeona();\n  const [pairing, setPairing] = React.useState(false);\n\n  const more = (id: string, name: string) => {\n    const label = connected[id] ? 'Disconnect' : 'Connect';\n    if (Platform.OS === 'ios') {\n      ActionSheetIOS.showActionSheetWithOptions(\n        { title: name, options: [label, 'Cancel'], cancelButtonIndex: 1, userInterfaceStyle: 'dark' },\n        (i) => i === 0 && toggleDevice(id)\n      );\n    } else if (Platform.OS === 'web') {\n      toggleDevice(id);\n    } else {\n      Alert.alert(name, undefined, [{ text: 'Cancel', style: 'cancel' }, { text: label, onPress: () => toggleDevice(id) }]);\n    }\n  };\n\n  return (\n    <Screen scroll>\n      <AppHeader title=\"Profile\" />\n      <PageTitle title=\"My devices\">\n        <Fab label={pairing ? 'Done' : 'Add device'} onPress={() => setPairing((p) => !p)} />\n      </PageTitle>\n      <View className=\"mt-[5px] px-4\">\n        {devices.map((d, i) => (\n          <DeviceRow\n            key={d.id}\n            size=\"lg\"\n            last={i === devices.length - 1}\n            device={d}\n            action={pairing ? { connected: !!connected[d.id], onPress: () => toggleDevice(d.id) } : undefined}\n            onMore={() => more(d.id, d.name)}\n          />\n        ))}\n      </View>\n    </Screen>\n  );\n}\n",
+      "type": "registry:file",
+      "target": "app/devices.tsx"
+    }
+  ],
+  "categories": [
+    "screens"
+  ],
+  "type": "registry:block"
+}

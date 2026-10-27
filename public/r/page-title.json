@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "page-title",
+  "title": "Page title",
+  "description": "Large page title with a slot for round action buttons.",
+  "registryDependencies": [
+    "http://localhost:3000/r/text.json",
+    "http://localhost:3000/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "mobile/src/components/leona/page-title.tsx",
+      "content": "import * as React from 'react';\nimport { View } from 'react-native';\n\nimport { Text } from '@/components/ui/text';\nimport { cn } from '@/lib/utils';\n\n/** Large screen title with optional round action buttons on the right. */\nexport function PageTitle({\n  title,\n  children,\n  className,\n  accessory,\n}: {\n  title: string;\n  children?: React.ReactNode;\n  className?: string;\n  /** Rendered right after the title text, e.g. a count badge. */\n  accessory?: React.ReactNode;\n}) {\n  return (\n    <View className={cn('mt-[17px] h-11 flex-row items-center justify-between px-4', className)}>\n      <View className=\"flex-row items-center gap-3\">\n        <Text variant=\"display\" numberOfLines={1}>\n          {title}\n        </Text>\n        {accessory}\n      </View>\n      {children && <View className=\"flex-row items-center gap-3\">{children}</View>}\n    </View>\n  );\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:component"
+}

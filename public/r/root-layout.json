@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "root-layout",
+  "title": "Root layout",
+  "description": "Loads Poppins, keeps the splash screen up, sets the dark navigation theme and declares the stack with its modal routes.",
+  "dependencies": [
+    "@expo-google-fonts/poppins",
+    "expo-font",
+    "expo-router",
+    "expo-splash-screen",
+    "expo-status-bar"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/device-chrome.json",
+    "http://localhost:3000/r/interop.json",
+    "http://localhost:3000/r/store.json",
+    "http://localhost:3000/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "mobile/src/app/_layout.tsx",
+      "content": "import '@/global.css';\nimport '@/lib/interop';\n\nimport { Poppins_300Light } from '@expo-google-fonts/poppins/300Light';\nimport { Poppins_400Regular } from '@expo-google-fonts/poppins/400Regular';\nimport { Poppins_500Medium } from '@expo-google-fonts/poppins/500Medium';\nimport { Poppins_600SemiBold } from '@expo-google-fonts/poppins/600SemiBold';\nimport { Poppins_700Bold } from '@expo-google-fonts/poppins/700Bold';\nimport { useFonts } from 'expo-font';\nimport { DarkTheme, Stack, ThemeProvider, type Theme } from 'expo-router';\nimport * as SplashScreen from 'expo-splash-screen';\nimport { StatusBar } from 'expo-status-bar';\nimport * as React from 'react';\nimport { View } from 'react-native';\n\nimport { DeviceChrome } from '@/components/leona/device-chrome';\nimport { LeonaProvider } from '@/lib/store';\nimport { THEME } from '@/lib/theme';\n\nSplashScreen.preventAutoHideAsync();\n\nconst NAV_THEME: Theme = {\n  ...DarkTheme,\n  colors: {\n    ...DarkTheme.colors,\n    background: THEME.background,\n    card: THEME.card,\n    text: THEME.foreground,\n    border: THEME.border,\n    primary: THEME.primary,\n  },\n};\n\nconst modal = {\n  presentation: 'transparentModal',\n  animation: 'fade',\n  contentStyle: { backgroundColor: 'transparent' },\n} as const;\n\nexport default function RootLayout() {\n  const [loaded] = useFonts({\n    Poppins_300Light,\n    Poppins_400Regular,\n    Poppins_500Medium,\n    Poppins_600SemiBold,\n    Poppins_700Bold,\n  });\n\n  React.useEffect(() => {\n    if (loaded) SplashScreen.hideAsync();\n  }, [loaded]);\n\n  if (!loaded) return null;\n\n  return (\n    <ThemeProvider value={NAV_THEME}>\n      <LeonaProvider>\n        <StatusBar style=\"light\" />\n        <View className=\"flex-1 bg-background\">\n          <Stack\n            screenOptions={{\n              headerShown: false,\n              animation: 'slide_from_right',\n              contentStyle: { backgroundColor: THEME.background },\n            }}>\n            <Stack.Screen name=\"index\" options={{ animation: 'fade' }} />\n            <Stack.Screen name=\"(tabs)\" options={{ animation: 'fade' }} />\n            <Stack.Screen name=\"meal/[id]\" options={modal} />\n            <Stack.Screen name=\"calories\" options={modal} />\n          </Stack>\n          <DeviceChrome />\n        </View>\n      </LeonaProvider>\n    </ThemeProvider>\n  );\n}\n",
+      "type": "registry:file",
+      "target": "app/_layout.tsx"
+    }
+  ],
+  "categories": [
+    "screens"
+  ],
+  "type": "registry:block"
+}

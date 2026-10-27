@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "calories-modal",
+  "title": "Calories modal",
+  "description": "Animated wave gauge with calories eaten, remaining and hours left.",
+  "dependencies": [
+    "@hugeicons/core-free-icons"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/badge.json",
+    "http://localhost:3000/r/data.json",
+    "http://localhost:3000/r/icon.json",
+    "http://localhost:3000/r/modal-card.json",
+    "http://localhost:3000/r/text.json",
+    "http://localhost:3000/r/wave-gauge.json"
+  ],
+  "files": [
+    {
+      "path": "mobile/src/app/calories.tsx",
+      "content": "import Clock01Icon from '@hugeicons/core-free-icons/Clock01Icon';\nimport FireIcon from '@hugeicons/core-free-icons/FireIcon';\nimport * as React from 'react';\nimport { View } from 'react-native';\n\nimport { ModalCard } from '@/components/leona/modal-card';\nimport { WaveGauge } from '@/components/leona/wave-gauge';\nimport { Badge } from '@/components/ui/badge';\nimport { Icon } from '@/components/ui/icon';\nimport { Text } from '@/components/ui/text';\nimport { calorieTracker } from '@/lib/data';\n\nconst fmt = (n: number) => n.toLocaleString('en-US');\n\nexport default function CaloriesModal() {\n  const { consumed, goal, hoursLeft } = calorieTracker;\n  return (\n    <ModalCard>\n      <View className=\"items-center pb-12 pt-12\">\n        <WaveGauge value={consumed / goal} />\n        <Text className=\"mt-[25px] font-light text-[64px] leading-[76px] tracking-[-1px]\">{fmt(consumed)}</Text>\n        <Text className=\"-mt-1 font-medium text-[22px] uppercase leading-[30px] tracking-[1px] text-[#92989f]\">\n          /{fmt(goal)} kcal\n        </Text>\n        <Badge variant=\"accent\" size=\"lg\" className=\"mt-[27px] h-9 self-center\">\n          <Icon as={FireIcon} size={22} />\n          <Text>{fmt(goal - consumed)} Kcal left</Text>\n        </Badge>\n        <Badge variant=\"accent\" size=\"lg\" className=\"mt-4 h-9 self-center\">\n          <Icon as={Clock01Icon} size={22} />\n          <Text>{hoursLeft} Hours left</Text>\n        </Badge>\n      </View>\n    </ModalCard>\n  );\n}\n",
+      "type": "registry:file",
+      "target": "app/calories.tsx"
+    }
+  ],
+  "categories": [
+    "screens"
+  ],
+  "type": "registry:block"
+}

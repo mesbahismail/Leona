@@ -1,0 +1,50 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "leona-config",
+  "title": "Leona NativeWind config",
+  "description": "tailwind.config.js, babel.config.js, metro.config.js, src/global.css and NativeWind types for a new Expo app.",
+  "dependencies": [
+    "nativewind",
+    "tailwindcss-animate",
+    "react-native-reanimated",
+    "react-native-worklets",
+    "react-native-safe-area-context"
+  ],
+  "devDependencies": [
+    "tailwindcss@^3.4.17",
+    "babel-preset-expo"
+  ],
+  "files": [
+    {
+      "path": "mobile/tailwind.config.js",
+      "content": "const { hairlineWidth } = require('nativewind/theme');\n\n/** @type {import('tailwindcss').Config} */\nmodule.exports = {\n  content: ['./src/**/*.{ts,tsx}'],\n  darkMode: 'class',\n  presets: [require('nativewind/preset')],\n  // Poppins ships one file per weight, so weights are font families, not fontWeight.\n  corePlugins: { fontWeight: false },\n  theme: {\n    extend: {\n      colors: {\n        border: 'hsl(var(--border))',\n        input: 'hsl(var(--input))',\n        ring: 'hsl(var(--ring))',\n        background: 'hsl(var(--background))',\n        foreground: 'hsl(var(--foreground))',\n        primary: {\n          DEFAULT: 'hsl(var(--primary))',\n          foreground: 'hsl(var(--primary-foreground))',\n        },\n        secondary: {\n          DEFAULT: 'hsl(var(--secondary))',\n          foreground: 'hsl(var(--secondary-foreground))',\n        },\n        destructive: {\n          DEFAULT: 'hsl(var(--destructive))',\n          foreground: 'hsl(var(--destructive-foreground))',\n        },\n        muted: {\n          DEFAULT: 'hsl(var(--muted))',\n          foreground: 'hsl(var(--muted-foreground))',\n        },\n        accent: {\n          DEFAULT: 'hsl(var(--accent))',\n          foreground: 'hsl(var(--accent-foreground))',\n        },\n        popover: {\n          DEFAULT: 'hsl(var(--popover))',\n          foreground: 'hsl(var(--popover-foreground))',\n        },\n        card: {\n          DEFAULT: 'hsl(var(--card))',\n          foreground: 'hsl(var(--card-foreground))',\n        },\n        subtle: 'hsl(var(--subtle))',\n        placeholder: 'hsl(var(--placeholder))',\n        success: 'hsl(var(--success))',\n        info: 'hsl(var(--info))',\n      },\n      fontFamily: {\n        light: ['Poppins_300Light'],\n        normal: ['Poppins_400Regular'],\n        medium: ['Poppins_500Medium'],\n        semibold: ['Poppins_600SemiBold'],\n        bold: ['Poppins_700Bold'],\n      },\n      borderRadius: {\n        lg: 'var(--radius)',\n        md: 'calc(var(--radius) - 4px)',\n        sm: 'calc(var(--radius) - 8px)',\n      },\n      borderWidth: {\n        hairline: hairlineWidth(),\n      },\n    },\n  },\n  plugins: [require('tailwindcss-animate')],\n};\n",
+      "type": "registry:file",
+      "target": "~/tailwind.config.js"
+    },
+    {
+      "path": "mobile/babel.config.js",
+      "content": "module.exports = function (api) {\n  api.cache(true);\n  return {\n    presets: [['babel-preset-expo', { jsxImportSource: 'nativewind' }], 'nativewind/babel'],\n  };\n};\n",
+      "type": "registry:file",
+      "target": "~/babel.config.js"
+    },
+    {
+      "path": "mobile/metro.config.js",
+      "content": "const { getDefaultConfig } = require('expo/metro-config');\nconst { withNativeWind } = require('nativewind/metro');\n\nconst config = getDefaultConfig(__dirname);\n\nmodule.exports = withNativeWind(config, { input: './src/global.css' });\n",
+      "type": "registry:file",
+      "target": "~/metro.config.js"
+    },
+    {
+      "path": "mobile/nativewind-env.d.ts",
+      "content": "/// <reference types=\"nativewind/types\" />\n\ndeclare module '*.css';\n",
+      "type": "registry:file",
+      "target": "~/nativewind-env.d.ts"
+    },
+    {
+      "path": "mobile/src/global.css",
+      "content": "@tailwind base;\n@tailwind components;\n@tailwind utilities;\n\n/* Leona theme — sampled from the design. Dark-only, so :root holds the dark palette. */\n@layer base {\n  :root {\n    --background: 210 10.5% 7.5%;\n    --foreground: 0 0% 100%;\n    --card: 220 10.3% 17.1%;\n    --card-foreground: 0 0% 100%;\n    --popover: 210 8.9% 22%;\n    --popover-foreground: 0 0% 100%;\n    --primary: 38 98.1% 58%;\n    --primary-foreground: 0 0% 8.6%;\n    --secondary: 207 9.9% 21.8%;\n    --secondary-foreground: 0 0% 100%;\n    --muted: 210 3.3% 23.5%;\n    --muted-foreground: 216 4.3% 54.9%;\n    --accent: 214 8.6% 36.5%;\n    --accent-foreground: 0 0% 100%;\n    --destructive: 349 93% 60.6%;\n    --destructive-foreground: 0 0% 100%;\n    --border: 206 6.3% 21.8%;\n    --input: 216 3.3% 30%;\n    --ring: 38 98.1% 58%;\n    --subtle: 204 5.2% 62.4%;\n    --placeholder: 200 2% 70%;\n    --success: 149 83.3% 44.7%;\n    --info: 208 90.7% 53.5%;\n    --radius: 16px;\n  }\n}\n",
+      "type": "registry:file",
+      "target": "~/src/global.css"
+    }
+  ],
+  "type": "registry:item"
+}

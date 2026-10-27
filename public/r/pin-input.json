@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pin-input",
+  "title": "PIN input",
+  "description": "Four-digit PIN entry with round cells.",
+  "registryDependencies": [
+    "http://localhost:3000/r/text.json",
+    "http://localhost:3000/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "mobile/src/components/leona/pin-input.tsx",
+      "content": "import * as React from 'react';\nimport { Pressable, TextInput, View } from 'react-native';\n\nimport { Text } from '@/components/ui/text';\nimport { cn } from '@/lib/utils';\n\n/** Four round digit cells backed by one hidden number-pad input. */\nexport function PinInput({\n  value,\n  onChange,\n  length = 4,\n}: {\n  value: string;\n  onChange: (value: string) => void;\n  length?: number;\n}) {\n  const ref = React.useRef<React.ComponentRef<typeof TextInput>>(null);\n  return (\n    <Pressable onPress={() => ref.current?.focus()} className=\"flex-row justify-center gap-[18px]\">\n      {Array.from({ length }, (_, i) => {\n        const digit = value[i];\n        const active = i === value.length;\n        return (\n          <View\n            key={i}\n            className={cn(\n              'h-[72px] w-[72px] items-center justify-center rounded-full border border-input',\n              digit && 'border-foreground bg-black',\n              active && 'border-subtle'\n            )}>\n            <Text className=\"text-[30px] leading-[40px]\">{digit ?? ''}</Text>\n          </View>\n        );\n      })}\n      <TextInput\n        ref={ref}\n        value={value}\n        onChangeText={(t) => onChange(t.replace(/\\D/g, '').slice(0, length))}\n        keyboardType=\"number-pad\"\n        textContentType=\"oneTimeCode\"\n        autoComplete=\"one-time-code\"\n        maxLength={length}\n        autoFocus\n        caretHidden\n        className=\"absolute h-full w-full opacity-0\"\n      />\n    </Pressable>\n  );\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:component"
+}

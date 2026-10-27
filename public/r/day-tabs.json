@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "day-tabs",
+  "title": "Day tabs",
+  "description": "Horizontally scrolling day selector with a yellow active pill.",
+  "registryDependencies": [
+    "http://localhost:3000/r/text.json",
+    "http://localhost:3000/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "mobile/src/components/leona/day-tabs.tsx",
+      "content": "import * as React from 'react';\nimport { Pressable, ScrollView } from 'react-native';\n\nimport { Text } from '@/components/ui/text';\nimport { cn } from '@/lib/utils';\n\n/** Horizontally scrolling day selector: TODAY / TOMORROW / WEDNESDAY… */\nexport function DayTabs({\n  days,\n  value,\n  onChange,\n  className,\n}: {\n  days: string[];\n  value: number;\n  onChange: (index: number) => void;\n  className?: string;\n}) {\n  return (\n    <ScrollView\n      horizontal\n      showsHorizontalScrollIndicator={false}\n      className={cn('grow-0', className)}\n      contentContainerClassName=\"gap-1 px-4\">\n      {days.map((day, i) => {\n        const active = i === value;\n        return (\n          <Pressable\n            key={day}\n            role=\"tab\"\n            aria-selected={active}\n            onPress={() => onChange(i)}\n            className={cn('h-10 justify-center rounded-xl px-3.5', active && 'bg-primary')}>\n            <Text\n              className={cn(\n                'font-medium text-base uppercase tracking-[0.5px]',\n                active ? 'text-primary-foreground' : 'text-foreground'\n              )}>\n              {day}\n            </Text>\n          </Pressable>\n        );\n      })}\n    </ScrollView>\n  );\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:component"
+}

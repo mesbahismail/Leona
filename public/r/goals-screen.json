@@ -1,0 +1,37 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "goals-screen",
+  "title": "Goals screen",
+  "description": "Pending and done goals with toggles and inline add.",
+  "dependencies": [
+    "@hugeicons/core-free-icons",
+    "expo-haptics",
+    "react-native-reanimated",
+    "react-native-worklets"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/r/app-header.json",
+    "http://localhost:3000/r/data.json",
+    "http://localhost:3000/r/fab.json",
+    "http://localhost:3000/r/icon.json",
+    "http://localhost:3000/r/page-title.json",
+    "http://localhost:3000/r/screen.json",
+    "http://localhost:3000/r/section-label.json",
+    "http://localhost:3000/r/store.json",
+    "http://localhost:3000/r/text.json",
+    "http://localhost:3000/r/theme.json",
+    "http://localhost:3000/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "mobile/src/app/goals.tsx",
+      "content": "import Tick02Icon from '@hugeicons/core-free-icons/Tick02Icon';\nimport * as Haptics from 'expo-haptics';\nimport * as React from 'react';\nimport { Platform, Pressable, TextInput, View } from 'react-native';\nimport Animated, { FadeIn, LinearTransition } from 'react-native-reanimated';\n\nimport { AppHeader } from '@/components/leona/app-header';\nimport { Fab } from '@/components/leona/fab';\nimport { PageTitle } from '@/components/leona/page-title';\nimport { Screen } from '@/components/leona/screen';\nimport { SectionLabel } from '@/components/leona/section-label';\nimport { Icon } from '@/components/ui/icon';\nimport { Text } from '@/components/ui/text';\nimport { type Goal } from '@/lib/data';\nimport { useLeona } from '@/lib/store';\nimport { THEME } from '@/lib/theme';\nimport { cn } from '@/lib/utils';\n\nfunction GoalRow({ goal, onToggle }: { goal: Goal; onToggle: () => void }) {\n  return (\n    <Animated.View layout={LinearTransition.springify().damping(20)} entering={FadeIn}>\n      <Pressable\n        role=\"checkbox\"\n        aria-checked={goal.done}\n        onPress={() => {\n          if (Platform.OS === 'ios') Haptics.selectionAsync();\n          onToggle();\n        }}\n        className=\"h-12 flex-row items-center rounded-2xl bg-card px-3 active:opacity-80\">\n        <View\n          className={cn(\n            'h-6 w-6 items-center justify-center rounded-full border-[1.5px] border-[#616972]',\n            goal.done && 'border-primary bg-primary'\n          )}>\n          {goal.done && <Icon as={Tick02Icon} size={14} strokeWidth={2} className=\"text-primary-foreground\" />}\n        </View>\n        <Text className=\"ml-4 flex-1 text-base\" numberOfLines={1}>\n          {goal.title}\n        </Text>\n      </Pressable>\n    </Animated.View>\n  );\n}\n\nexport default function GoalsScreen() {\n  const { goals, toggleGoal, addGoal } = useLeona();\n  const [draft, setDraft] = React.useState<string | null>(null);\n  const pending = goals.filter((g) => !g.done);\n  const done = goals.filter((g) => g.done);\n\n  const submit = () => {\n    if (draft?.trim()) addGoal(draft.trim());\n    setDraft(null);\n  };\n\n  return (\n    <Screen scroll>\n      <AppHeader title=\"Profile\" />\n      <PageTitle title=\"Goals\">\n        <Fab label=\"Add goal\" onPress={() => setDraft('')} />\n      </PageTitle>\n\n      <SectionLabel className=\"mt-[21px]\">Pending</SectionLabel>\n      <View className=\"mt-[17px] gap-4 px-4\">\n        {draft !== null && (\n          <Animated.View entering={FadeIn} className=\"h-12 flex-row items-center rounded-2xl border border-primary bg-card px-3\">\n            <View className=\"h-6 w-6 rounded-full border-[1.5px] border-[#616972]\" />\n            <TextInput\n              autoFocus\n              value={draft}\n              onChangeText={setDraft}\n              onSubmitEditing={submit}\n              onBlur={submit}\n              returnKeyType=\"done\"\n              placeholder=\"New goal\"\n              placeholderTextColor={THEME.muted}\n              selectionColor={THEME.primary}\n              className=\"ml-4 h-full flex-1 font-normal text-base text-foreground web:outline-none\"\n            />\n          </Animated.View>\n        )}\n        {pending.map((g) => (\n          <GoalRow key={g.id} goal={g} onToggle={() => toggleGoal(g.id)} />\n        ))}\n      </View>\n\n      <SectionLabel className=\"mt-[28px]\">Done</SectionLabel>\n      <View className=\"mt-[17px] gap-4 px-4\">\n        {done.map((g) => (\n          <GoalRow key={g.id} goal={g} onToggle={() => toggleGoal(g.id)} />\n        ))}\n      </View>\n    </Screen>\n  );\n}\n",
+      "type": "registry:file",
+      "target": "app/goals.tsx"
+    }
+  ],
+  "categories": [
+    "screens"
+  ],
+  "type": "registry:block"
+}

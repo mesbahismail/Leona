@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "section-label",
+  "title": "Section label",
+  "description": "Uppercase muted label followed by a rule that fills the row.",
+  "registryDependencies": [
+    "http://localhost:3000/r/text.json",
+    "http://localhost:3000/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "mobile/src/components/leona/section-label.tsx",
+      "content": "import * as React from 'react';\nimport { View } from 'react-native';\n\nimport { Text } from '@/components/ui/text';\nimport { cn } from '@/lib/utils';\n\n/** Uppercase muted label followed by a hairline that fills the row. */\nexport function SectionLabel({\n  children,\n  className,\n  textClassName,\n}: {\n  children: string;\n  className?: string;\n  textClassName?: string;\n}) {\n  return (\n    <View className={cn('flex-row items-center gap-3.5 px-4', className)}>\n      <Text variant=\"label\" className={textClassName}>\n        {children}\n      </Text>\n      <View className=\"h-px flex-1 bg-border\" />\n    </View>\n  );\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:component"
+}

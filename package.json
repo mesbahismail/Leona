@@ -6,12 +6,12 @@
     "dev": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint",
+    "lint": "eslint .",
     "registry:build": "node scripts/build-registry.mjs",
     "preview:build": "npm --prefix mobile run export:preview"
   },
   "dependencies": {
-    "next": "^15.5.28",
+    "next": "^16.5.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
@@ -21,7 +21,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "^15.5.28",
+    "eslint-config-next": "^16.5.1",
     "shadcn": "^4.22.1",
     "typescript": "^5"
   }
